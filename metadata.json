@@ -1,0 +1,6 @@
+{
+  "name": "Vulgone — Cybersecurity & AI Security",
+  "description": "Independent cybersecurity penetration testing, vulnerability research, and AI security engineering firm featuring live threat intelligence, CVSS risk scoring, LLM prompt-injection testing, and responsible disclosure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
