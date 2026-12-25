@@ -163,9 +163,9 @@ export function ThreatIntelSection({
   return (
     <section
       id="intel"
-      className="py-20 sm:py-24 lg:py-28 border-b"
+      className="py-24 sm:py-28 lg:py-32 border-t"
       style={{
-        backgroundColor: 'var(--vg-canvas)',
+        backgroundColor: 'var(--vg-surface-alt)',
         borderColor: 'var(--vg-hairline)',
       }}
     >
@@ -173,11 +173,11 @@ export function ThreatIntelSection({
         <Reveal>
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-center lg:col-span-7">
-              <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent)' }}>
                 Threat Intelligence &amp; Technical Journal
               </p>
               <h2
-                className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em] sm:text-[2.4rem] leading-[1.14]"
+                className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
               >
                 Latest cybersecurity trends, data breaches, and how AI works under the hood.
@@ -225,11 +225,11 @@ export function ThreatIntelSection({
 
             <div className="lg:col-span-5">
               <div
-                className="h-full min-h-[190px] max-h-[250px] lg:max-h-none overflow-hidden rounded-lg"
+                className="h-full min-h-[190px] max-h-[250px] lg:max-h-none overflow-hidden rounded-[4px]"
                 style={{
-                  backgroundColor: 'var(--vg-surface)',
+                  backgroundColor: '#171A20',
                   border: '1px solid var(--vg-hairline-strong)',
-                  boxShadow: 'inset 0 1px 0 var(--vg-metallic-sheen), var(--vg-shadow-card)',
+                  boxShadow: 'var(--vg-shadow-card)',
                 }}
               >
                 <SignalWaveformCanvas />
@@ -239,13 +239,13 @@ export function ThreatIntelSection({
         </Reveal>
 
         {/* Controls Bar: Filters + Search */}
-        <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Filter intelligence feed"
-            className="flex gap-1 overflow-x-auto rounded-lg p-1 clean-scroll"
+            className="flex gap-1 overflow-x-auto rounded-[3px] p-1 clean-scroll"
             style={{
-              backgroundColor: 'var(--vg-surface-muted)',
+              backgroundColor: 'var(--vg-surface)',
               border: '1px solid var(--vg-hairline)',
             }}
           >
@@ -262,10 +262,10 @@ export function ThreatIntelSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(option)}
-                  className="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="rounded-[2px] px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   style={{
-                    backgroundColor: active ? '#E6EAF0' : 'transparent',
-                    color: active ? '#090A0C' : 'var(--vg-ink-muted)',
+                    backgroundColor: active ? '#F3F5F8' : 'transparent',
+                    color: active ? '#1E2228' : 'var(--vg-ink-muted)',
                   }}
                 >
                   {label}
@@ -285,10 +285,10 @@ export function ThreatIntelSection({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search CVEs, RAG, breaches..."
               aria-label="Search threat intelligence articles"
-              className="w-full rounded-md py-2 pl-9 pr-3 text-xs placeholder:opacity-75"
+              className="w-full rounded-[3px] py-2 pl-9 pr-3 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={{
-                backgroundColor: 'var(--vg-surface)',
-                border: '1px solid var(--vg-hairline)',
+                backgroundColor: 'var(--vg-canvas)',
+                border: '1px solid var(--vg-hairline-strong)',
                 color: 'var(--vg-ink)',
               }}
             />
@@ -364,7 +364,7 @@ export function ThreatIntelSection({
               return (
                 <article
                   key={item.id}
-                  className="surface-card group flex h-full flex-col justify-between rounded-lg p-6 hover:-translate-y-0.5"
+                  className="surface-card group flex h-full flex-col justify-between rounded-[4px] p-6 hover:-translate-y-0.5"
                 >
                   <div>
                     <div
@@ -589,10 +589,11 @@ export function ThreatIntelSection({
                       )}
                       {section.codeSnippet && (
                         <pre
-                          className="mt-4 overflow-x-auto rounded-lg p-4 font-mono text-xs leading-relaxed"
+                          className="mt-4 overflow-x-auto rounded-[4px] p-4 font-mono text-xs leading-relaxed"
                           style={{
-                            backgroundColor: 'var(--vg-band)',
-                            color: 'var(--vg-band-ink)',
+                            backgroundColor: '#171A20',
+                            color: '#F3F5F8',
+                            border: '1px solid var(--vg-hairline)',
                           }}
                         >
                           <code>{section.codeSnippet}</code>
@@ -622,7 +623,7 @@ export function ThreatIntelSection({
                       href={activeArticle.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold"
+                      className="btn-primary mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-[3px] px-4 py-2 text-xs font-semibold"
                     >
                       Read Full Advisory at {activeArticle.source}
                       <ExternalLink className="h-3.5 w-3.5" />

@@ -1,63 +1,64 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Locked Matte Obsidian Black & Crisp Silver Monochrome Design System        */
+/* Mid-Tone Charcoal Slate & Burnt Orange Editorial Design System             */
+/* Calm matte slate (zero white glare, not pure black) + high-visibility ink  */
 /* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: dark;
 
-  --vg-canvas: #090A0C;
-  --vg-canvas-header: rgba(9, 10, 12, 0.88);
-  --vg-surface: #121418;
-  --vg-surface-soft: rgba(18, 20, 24, 0.72);
-  --vg-surface-muted: #181B21;
-  --vg-surface-alt: #0D0F12;
+  --vg-canvas: #1E2228;
+  --vg-canvas-header: rgba(30, 34, 40, 0.94);
+  --vg-surface: #2B313A;
+  --vg-surface-soft: #232830;
+  --vg-surface-muted: #323944;
+  --vg-surface-alt: #242930;
 
-  --vg-ink: #F1F3F6;
-  --vg-ink-muted: #A0A7B4;
-  --vg-ink-soft: #717987;
+  --vg-ink: #F3F5F8;
+  --vg-ink-muted: #D8DEE8;
+  --vg-ink-soft: #B6C0CE;
 
-  --vg-hairline: rgba(226, 232, 240, 0.10);
-  --vg-hairline-strong: rgba(226, 232, 240, 0.24);
-  --vg-metallic-sheen: rgba(255, 255, 255, 0.065);
+  --vg-hairline: #454F5E;
+  --vg-hairline-strong: #647185;
+  --vg-metallic-sheen: rgba(255, 255, 255, 0.05);
 
-  --vg-band: #0A0B0E;
-  --vg-band-surface: #121419;
-  --vg-band-elevated: #1A1E25;
-  --vg-band-border: rgba(226, 232, 240, 0.11);
-  --vg-band-ink: #F5F7FA;
-  --vg-band-muted: #A0A7B4;
-  --vg-band-subtle: #717987;
+  --vg-band: #1E2228;
+  --vg-band-surface: #2B313A;
+  --vg-band-elevated: #343C47;
+  --vg-band-border: #454F5E;
+  --vg-band-ink: #F3F5F8;
+  --vg-band-muted: #D8DEE8;
+  --vg-band-subtle: #B6C0CE;
 
-  --vg-accent: #E6EAF0;
-  --vg-accent-hover: #FFFFFF;
-  --vg-accent-soft: rgba(230, 234, 240, 0.08);
-  --vg-accent-border: rgba(230, 234, 240, 0.22);
-  --vg-accent-on-dark: #E6EAF0;
-  --vg-accent-on-dark-soft: rgba(230, 234, 240, 0.12);
-  --vg-accent-on-dark-border: rgba(230, 234, 240, 0.34);
+  --vg-accent: #F07C4A;
+  --vg-accent-hover: #F59469;
+  --vg-accent-soft: rgba(240, 124, 74, 0.13);
+  --vg-accent-border: rgba(240, 124, 74, 0.45);
+  --vg-accent-on-dark: #F07C4A;
+  --vg-accent-on-dark-soft: rgba(240, 124, 74, 0.16);
+  --vg-accent-on-dark-border: rgba(240, 124, 74, 0.56);
 
-  --vg-signal: #C8CFD9;
-  --vg-signal-on-dark: #D8DEE7;
+  --vg-signal: #D8DEE8;
+  --vg-signal-on-dark: #F07C4A;
 
-  --vg-grid-line: rgba(226, 232, 240, 0.032);
-  --vg-shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.72);
-  --vg-shadow-hover: 0 18px 36px -18px rgba(0, 0, 0, 0.88);
-  --vg-scrim: rgba(0, 0, 0, 0.72);
+  --vg-grid-line: rgba(182, 192, 206, 0.09);
+  --vg-shadow-card: 0 8px 20px -12px rgba(0, 0, 0, 0.42);
+  --vg-shadow-hover: 0 14px 28px -14px rgba(0, 0, 0, 0.58);
+  --vg-scrim: rgba(12, 14, 18, 0.72);
 
-  --vg-success-text: #85C7A6;
-  --vg-success-dark: #85C7A6;
-  --vg-danger-text: #E28E96;
-  --vg-danger-dark: #E28E96;
-  --vg-danger-soft-dark: rgba(226, 142, 150, 0.13);
-  --vg-danger-border-dark: rgba(226, 142, 150, 0.38);
-  --vg-warn-bg: rgba(214, 178, 112, 0.10);
-  --vg-warn-border: rgba(214, 178, 112, 0.28);
-  --vg-warn-text: #E3C996;
-  --vg-error-bg: rgba(226, 142, 150, 0.10);
-  --vg-error-border: rgba(226, 142, 150, 0.32);
-  --vg-error-text: #E8A2A9;
+  --vg-success-text: #86D2AA;
+  --vg-success-dark: #86D2AA;
+  --vg-danger-text: #F29EA5;
+  --vg-danger-dark: #F29EA5;
+  --vg-danger-soft-dark: rgba(242, 158, 165, 0.16);
+  --vg-danger-border-dark: rgba(242, 158, 165, 0.52);
+  --vg-warn-bg: rgba(240, 185, 95, 0.14);
+  --vg-warn-border: rgba(240, 185, 95, 0.45);
+  --vg-warn-text: #F5D491;
+  --vg-error-bg: rgba(242, 158, 165, 0.14);
+  --vg-error-border: rgba(242, 158, 165, 0.48);
+  --vg-error-text: #F6B6BC;
 }
 
 @theme {
@@ -79,7 +80,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(230, 234, 240, 0.22);
+  background-color: rgba(240, 124, 74, 0.30);
   color: #FFFFFF;
 }
 
@@ -87,7 +88,7 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
 }
 
-/* Alias kept to geometric sans so every heading renders sharp & cohesive */
+/* Editorial alias mapped to crisp bold geometric display sans */
 .font-editorial {
   font-family: var(--font-display);
 }
@@ -96,54 +97,69 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural silver drafting grid backdrop */
+/* Subtle architectural slate drafting grid backdrop */
 .arch-grid {
   background-image:
     linear-gradient(to right, var(--vg-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--vg-grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-size: 56px 56px;
 }
 
-/* Matte graphite card with restrained silver top specular hairline */
+/* Elevated matte slate card with unmistakable solid border */
 .surface-card {
   background-color: var(--vg-surface);
   border: 1px solid var(--vg-hairline);
   box-shadow: inset 0 1px 0 var(--vg-metallic-sheen), var(--vg-shadow-card);
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms ease;
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease;
 }
 
 .surface-card:hover {
   border-color: var(--vg-hairline-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.095), var(--vg-shadow-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--vg-shadow-hover);
 }
 
 .surface-band-card {
   background-color: var(--vg-band-surface);
   border: 1px solid var(--vg-band-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 32px -20px rgba(0, 0, 0, 0.75);
+  box-shadow: inset 0 1px 0 var(--vg-metallic-sheen), var(--vg-shadow-card);
 }
 
-/* Primary crisp silver monochrome button */
+/* Editorial buttons: crisp square-edged burnt orange & high-contrast chalk */
 .btn-primary {
-  background-color: #E6EAF0;
-  color: #090A0C;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  background-color: #C2410C;
+  color: #FFFFFF;
+  border: 1px solid #C2410C;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .btn-primary:hover {
-  background-color: #FFFFFF;
-  color: #090A0C;
+  background-color: #D9531E;
+  border-color: #D9531E;
+  color: #FFFFFF;
 }
 
-/* Smooth architectural settle curve */
+.btn-dark {
+  background-color: #F3F5F8;
+  color: #1E2228;
+  border: 1px solid #F3F5F8;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-dark:hover {
+  background-color: #C2410C;
+  border-color: #C2410C;
+  color: #FFFFFF;
+}
+
+/* Slow, calm architectural settle curve */
 @keyframes settle-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -162,7 +178,7 @@ h1, h2, h3, h4, .font-display {
 
 @keyframes drawer-in-right {
   from {
-    transform: translate3d(24px, 0, 0);
+    transform: translate3d(20px, 0, 0);
     opacity: 0;
   }
   to {
@@ -172,24 +188,24 @@ h1, h2, h3, h4, .font-display {
 }
 
 .animate-settle {
-  animation: settle-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: settle-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade {
-  animation: fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-drawer {
-  animation: drawer-in-right 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: drawer-in-right 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Reveal elements controlled via IntersectionObserver; always keep accessible */
 .reveal-section {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -225,16 +241,16 @@ h1, h2, h3, h4, .font-display {
 }
 
 .clean-scroll::-webkit-scrollbar-thumb {
-  background: rgba(160, 167, 180, 0.26);
-  border-radius: 9999px;
+  background: rgba(182, 192, 206, 0.32);
+  border-radius: 2px;
 }
 
 .clean-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 167, 180, 0.44);
+  background: rgba(182, 192, 206, 0.55);
 }
 
 /* Visible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #E6EAF0;
+  outline: 2px solid #F07C4A;
   outline-offset: 2px;
 }

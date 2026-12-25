@@ -35,10 +35,11 @@ export function DisclosureDrawer({ open, onClose, onNotify }: DisclosureDrawerPr
       aria-label="Responsible disclosure report"
     >
       <div
-        className="on-dark animate-drawer clean-scroll flex h-full w-full max-w-4xl flex-col shadow-2xl overflow-y-auto"
+        className="animate-drawer clean-scroll flex h-full w-full max-w-4xl flex-col shadow-2xl overflow-y-auto"
         style={{
           backgroundColor: 'var(--vg-band)',
           color: 'var(--vg-band-ink)',
+          borderLeft: '1px solid var(--vg-band-border)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -49,14 +50,14 @@ export function DisclosureDrawer({ open, onClose, onNotify }: DisclosureDrawerPr
             backgroundColor: 'var(--vg-band)',
           }}
         >
-          <div className="text-sm font-display font-semibold" style={{ color: 'var(--vg-band-ink)' }}>
+          <div className="text-sm font-display font-bold" style={{ color: 'var(--vg-band-ink)' }}>
             Responsible Disclosure Intake
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close disclosure drawer"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-[var(--vg-band-surface)] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] transition-colors hover:bg-[var(--vg-band-surface)] cursor-pointer"
             style={{
               border: '1px solid var(--vg-band-border)',
               color: 'var(--vg-band-ink)',

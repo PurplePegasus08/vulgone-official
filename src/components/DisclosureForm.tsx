@@ -85,17 +85,17 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
 
   const fieldStyle = {
     backgroundColor: 'var(--vg-band)',
-    border: '1px solid var(--vg-band-border)',
+    border: '1px solid var(--vg-hairline-strong)',
     color: 'var(--vg-band-ink)',
   };
 
   if (result) {
     return (
-      <div className="mx-auto max-w-2xl rounded-lg p-7 surface-band-card">
+      <div className="mx-auto max-w-2xl rounded-[4px] p-7 surface-band-card">
         <div className="flex items-center gap-3">
           <CheckCircle2 className="h-6 w-6 shrink-0" style={{ color: 'var(--vg-success-dark)' }} />
           <div>
-            <h3 className="font-editorial text-xl font-medium" style={{ color: 'var(--vg-band-ink)' }}>
+            <h3 className="font-editorial text-xl font-bold" style={{ color: 'var(--vg-band-ink)' }}>
               Responsible Disclosure Logged
             </h3>
             <p className="text-xs" style={{ color: 'var(--vg-band-muted)' }}>
@@ -132,7 +132,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
           <button
             type="button"
             onClick={downloadReceipt}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[var(--vg-band-ink)] text-[var(--vg-band)] hover:bg-[var(--vg-accent-on-dark)]"
+            className="btn-dark inline-flex min-h-[42px] items-center gap-2 rounded-[3px] px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             Download JSON Receipt
@@ -163,7 +163,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="lg:col-span-4 space-y-5">
         <div>
-          <h3 className="font-editorial text-xl font-medium" style={{ color: 'var(--vg-band-ink)' }}>
+          <h3 className="font-editorial text-xl font-bold" style={{ color: 'var(--vg-band-ink)' }}>
             Responsible Disclosure
           </h3>
           <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--vg-band-muted)' }}>
@@ -214,7 +214,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
               value={asset}
               onChange={(e) => setAsset(e.target.value)}
               placeholder="https://api.example.com/v1/..."
-              className="mt-1.5 w-full rounded-md px-3 py-2.5 text-xs placeholder:opacity-55"
+              className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={fieldStyle}
             />
           </div>
@@ -251,7 +251,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Missing ownership check on invoice download endpoint"
-              className="mt-1.5 w-full rounded-md px-3 py-2.5 text-xs placeholder:opacity-55"
+              className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={fieldStyle}
             />
           </div>
@@ -287,7 +287,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
             value={stepsToReproduce}
             onChange={(e) => setStepsToReproduce(e.target.value)}
             placeholder="1. Authenticate as a standard account...&#10;2. Send GET request with another user's ID..."
-            className="mt-1.5 w-full resize-y rounded-md px-3 py-2.5 font-mono text-xs leading-relaxed placeholder:opacity-55"
+            className="mt-1.5 w-full resize-y rounded-[3px] px-3 py-2.5 font-mono text-xs leading-relaxed placeholder:text-[#B6C0CE] placeholder:opacity-100"
             style={fieldStyle}
           />
         </div>
@@ -302,7 +302,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
             value={impact}
             onChange={(e) => setImpact(e.target.value)}
             placeholder="Describe what an attacker could read, modify, or disrupt"
-            className="mt-1.5 w-full rounded-md px-3 py-2.5 text-xs placeholder:opacity-55"
+            className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
             style={fieldStyle}
           />
         </div>
@@ -318,7 +318,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
               value={reporterName}
               onChange={(e) => setReporterName(e.target.value)}
               placeholder="Optional"
-              className="mt-1.5 w-full rounded-md px-3 py-2.5 text-xs placeholder:opacity-55"
+              className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={fieldStyle}
             />
           </div>
@@ -334,7 +334,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
               value={reporterEmail}
               onChange={(e) => setReporterEmail(e.target.value)}
               placeholder="researcher@domain.com"
-              className="mt-1.5 w-full rounded-md px-3 py-2.5 text-xs placeholder:opacity-55"
+              className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={fieldStyle}
             />
           </div>
@@ -349,7 +349,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
               value={pgpFingerprint}
               onChange={(e) => setPgpFingerprint(e.target.value)}
               placeholder="40-char hex"
-              className="mt-1.5 w-full rounded-md px-3 py-2.5 font-mono text-xs placeholder:opacity-55"
+              className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 font-mono text-xs placeholder:text-[#B6C0CE] placeholder:opacity-100"
               style={fieldStyle}
             />
           </div>
@@ -375,7 +375,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md px-5 py-2 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer bg-[var(--vg-band-ink)] text-[var(--vg-band)] hover:bg-[var(--vg-accent-on-dark)]"
+            className="btn-primary inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[3px] px-5 py-2 text-xs font-semibold disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (
               <>

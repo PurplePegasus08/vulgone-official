@@ -20,17 +20,20 @@ export function TeamSection({ onNotify }: { onNotify: (msg: string) => void }) {
   return (
     <section
       id="team"
-      className="py-20 sm:py-24 lg:py-28"
-      style={{ backgroundColor: 'var(--vg-surface-alt)' }}
+      className="py-24 sm:py-28 lg:py-32 border-t"
+      style={{
+        backgroundColor: 'var(--vg-canvas)',
+        borderColor: 'var(--vg-hairline)',
+      }}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent)' }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent)' }}>
               How We Work
             </p>
             <h2
-              className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em] sm:text-[2.4rem] leading-[1.14]"
+              className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
               style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
             >
               Direct researcher access, clear reporting, zero noise.
@@ -38,7 +41,7 @@ export function TeamSection({ onNotify }: { onNotify: (msg: string) => void }) {
           </div>
 
           <div
-            className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y"
+            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y"
             style={{
               borderColor: 'var(--vg-hairline)',
               backgroundColor: 'var(--vg-surface-soft)',
@@ -47,24 +50,24 @@ export function TeamSection({ onNotify }: { onNotify: (msg: string) => void }) {
             {METHODOLOGY_STEPS.map((item, idx) => (
               <div
                 key={item.step}
-                className={`py-7 px-4 sm:px-5 ${
+                className={`py-8 px-5 sm:px-6 ${
                   idx > 0 ? 'border-t sm:border-t-0 lg:border-l border-[var(--vg-hairline)]' : ''
                 } ${idx === 1 ? 'sm:border-l border-[var(--vg-hairline)]' : ''} ${
                   idx === 2 ? 'sm:border-t lg:border-t-0 border-[var(--vg-hairline)]' : ''
                 } ${idx === 3 ? 'sm:border-t sm:border-l lg:border-t-0 border-[var(--vg-hairline)]' : ''}`}
               >
-                <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--vg-accent)' }}>
+                <span className="font-mono text-xs font-medium tabular-nums" style={{ color: 'var(--vg-accent)' }}>
                   {item.step}.
                 </span>
                 <h3
-                  className="mt-3 font-display text-base font-semibold"
+                  className="mt-3 font-display text-base font-bold"
                   style={{ color: 'var(--vg-ink)' }}
                 >
                   {item.title}
                 </h3>
                 <p
                   className="mt-2 text-xs leading-relaxed"
-                  style={{ color: 'var(--vg-ink-muted)' }}
+                  style={{ color: 'var(--vg-ink-soft)' }}
                 >
                   {item.summary}
                 </p>
@@ -73,39 +76,39 @@ export function TeamSection({ onNotify }: { onNotify: (msg: string) => void }) {
           </div>
         </Reveal>
 
-        <Reveal className="mt-20">
+        <Reveal className="mt-24">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent)' }}>
                 The Team
               </p>
               <h2
-                className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em]"
+                className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em]"
                 style={{ color: 'var(--vg-ink)' }}
               >
                 Independent researchers &amp; AI engineers.
               </h2>
             </div>
-            <p className="text-xs" style={{ color: 'var(--vg-ink-muted)' }}>
+            <p className="text-xs" style={{ color: 'var(--vg-ink-soft)' }}>
               Direct communication with the people running your assessment.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TEAM_MEMBERS.map((member) => {
               const copied = copiedEmail === member.email;
               return (
                 <article
                   key={member.id}
-                  className="surface-card flex flex-col justify-between rounded-lg p-6"
+                  className="surface-card flex flex-col justify-between rounded-[4px] p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <div
-                        className="flex h-11 w-11 items-center justify-center rounded-md font-display text-sm font-semibold tracking-tight"
+                        className="flex h-11 w-11 items-center justify-center rounded-[3px] font-display text-sm font-bold tracking-tight"
                         style={{
-                          backgroundColor: 'var(--vg-band)',
-                          color: 'var(--vg-band-ink)',
+                          backgroundColor: 'var(--vg-surface-soft)',
+                          color: 'var(--vg-ink)',
                           border: '1px solid var(--vg-hairline-strong)',
                         }}
                       >

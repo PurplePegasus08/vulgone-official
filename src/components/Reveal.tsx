@@ -23,6 +23,13 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
       return;
     }
 
+    // Immediately reveal elements already within or near the initial viewport
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 80 && rect.bottom > -80) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,11 +37,21 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Guarantee content never stays permanently hidden after fast scrolling or dynamic filtering
+    const fallbackTimer = window.setTimeout(() => {
+      setVisible(true);
+      observer.disconnect();
+    }, 600);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (

@@ -45,7 +45,7 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="py-20 sm:py-24 lg:py-28 border-t"
+      className="py-24 sm:py-28 lg:py-32 border-t"
       style={{
         backgroundColor: 'var(--vg-surface-alt)',
         borderColor: 'var(--vg-hairline)',
@@ -55,17 +55,17 @@ export function ServicesSection({
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent)' }}>
                 Capabilities
               </p>
               <h2
-                className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em] sm:text-[2.4rem] leading-[1.14]"
+                className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
               >
                 Cybersecurity at the core, engineered for modern AI stacks.
               </h2>
               <p
-                className="mt-3 text-[15px] leading-relaxed"
+                className="mt-4 text-[15px] leading-relaxed"
                 style={{ color: 'var(--vg-ink-muted)' }}
               >
                 Every assessment is led by researchers manually testing real attack paths—from
@@ -78,9 +78,9 @@ export function ServicesSection({
             <div
               role="tablist"
               aria-label="Filter capabilities"
-              className="inline-flex w-fit items-center gap-1 rounded-lg p-1"
+              className="inline-flex w-fit items-center gap-1 rounded-[3px] p-1"
               style={{
-                backgroundColor: 'var(--vg-surface-muted)',
+                backgroundColor: 'var(--vg-surface)',
                 border: '1px solid var(--vg-hairline)',
               }}
             >
@@ -93,10 +93,10 @@ export function ServicesSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onFilterChange(tab.id)}
-                    className="rounded-md px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="rounded-[2px] px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                     style={{
-                      backgroundColor: isActive ? '#E6EAF0' : 'transparent',
-                      color: isActive ? '#090A0C' : 'var(--vg-ink-muted)',
+                      backgroundColor: isActive ? '#F3F5F8' : 'transparent',
+                      color: isActive ? '#1E2228' : 'var(--vg-ink-muted)',
                     }}
                   >
                     {tab.label}
@@ -126,7 +126,7 @@ export function ServicesSection({
                       setSelectedService(service);
                     }
                   }}
-                  className={`surface-card group flex h-full flex-col justify-between overflow-hidden rounded-lg hover:-translate-y-0.5 cursor-pointer ${
+                  className={`surface-card group flex h-full flex-col justify-between overflow-hidden rounded-[4px] hover:-translate-y-0.5 cursor-pointer ${
                     isFeatured ? 'lg:grid lg:grid-cols-12' : ''
                   }`}
                 >
@@ -332,7 +332,7 @@ export function ServicesSection({
                   setSelectedService(null);
                   onInquireService(chosen);
                 }}
-                className="btn-primary inline-flex min-h-[42px] items-center justify-center rounded-md px-5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-primary inline-flex min-h-[42px] items-center justify-center rounded-[3px] px-5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Inquire About This Service
               </button>

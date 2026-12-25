@@ -136,26 +136,27 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
   return (
     <section
       id="architecture"
-      className="on-dark py-20 sm:py-24 lg:py-28"
+      className="py-24 sm:py-28 lg:py-32 border-t"
       style={{
         backgroundColor: 'var(--vg-band)',
         color: 'var(--vg-band-ink)',
+        borderColor: 'var(--vg-hairline)',
       }}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent-on-dark)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent-on-dark)' }}>
                 Defense in Practice
               </p>
               <h2
-                className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em] sm:text-[2.4rem] leading-[1.14]"
+                className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-band-ink)', textWrap: 'balance' }}
               >
                 See how we close real attack paths—across code, cloud, and AI.
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed" style={{ color: 'var(--vg-band-muted)' }}>
+              <p className="mt-4 text-[15px] leading-relaxed" style={{ color: 'var(--vg-band-muted)' }}>
                 Toggle between exposed and hardened architectures to inspect how Vulgone resolves
                 common failure modes across web, API, mobile, RAG, and vision systems.
               </p>
@@ -164,7 +165,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
             <div
               role="group"
               aria-label="Architecture view state"
-              className="inline-flex w-fit items-center gap-1 rounded-lg p-1"
+              className="inline-flex w-fit items-center gap-1 rounded-[3px] p-1"
               style={{
                 backgroundColor: 'var(--vg-band-surface)',
                 border: '1px solid var(--vg-band-border)',
@@ -173,7 +174,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
               <button
                 type="button"
                 onClick={() => setMode('exposed')}
-                className="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 style={{
                   backgroundColor: !isHardened ? 'var(--vg-danger-soft-dark)' : 'transparent',
                   color: !isHardened ? 'var(--vg-danger-dark)' : 'var(--vg-band-muted)',
@@ -186,7 +187,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
               <button
                 type="button"
                 onClick={() => setMode('hardened')}
-                className="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 style={{
                   backgroundColor: isHardened ? 'var(--vg-accent-on-dark-soft)' : 'transparent',
                   color: isHardened ? 'var(--vg-band-ink)' : 'var(--vg-band-muted)',
@@ -233,9 +234,9 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
 
         {/* Active scenario visualization */}
         <div key={scenario.id} className="mt-8 animate-fade grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-lg p-6 sm:p-7 surface-band-card">
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[4px] p-6 sm:p-7 surface-band-card">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium" style={{ color: 'var(--vg-band-muted)' }}>
+              <span className="text-xs font-medium" style={{ color: 'var(--vg-band-subtle)' }}>
                 {scenario.domain} · {isHardened ? 'Hardened Architecture' : 'Vulnerable Path'}
               </span>
               <span
@@ -259,7 +260,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                 <defs>
                   <style>{`
                     @keyframes vg-dash-move { to { stroke-dashoffset: -24; } }
-                    .vg-flow-line { stroke-dasharray: 6 6; animation: vg-dash-move 1.8s linear infinite; }
+                    .vg-flow-line { stroke-dasharray: 6 6; animation: vg-dash-move 3.2s linear infinite; }
                     @media (prefers-reduced-motion: reduce) {
                       .vg-flow-line { animation: none; }
                     }
@@ -272,10 +273,10 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                   const strokeColor = isHardened
                     ? i >= 1
                       ? 'var(--vg-accent-on-dark)'
-                      : 'var(--vg-band-subtle)'
+                      : '#D8DEE8'
                     : i === 2
                       ? 'var(--vg-danger-dark)'
-                      : 'var(--vg-band-muted)';
+                      : '#D8DEE8';
                   return (
                     <g key={i}>
                       <line
@@ -284,11 +285,11 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                         x2={x2}
                         y2="78"
                         stroke={strokeColor}
-                        strokeWidth="2"
+                        strokeWidth="2.5"
                         className="vg-flow-line"
                       />
                       <polygon
-                        points={`${x2},78 ${x2 - 6},74 ${x2 - 6},82`}
+                        points={`${x2},78 ${x2 - 7},73.5 ${x2 - 7},82.5`}
                         fill={strokeColor}
                       />
                     </g>
@@ -302,7 +303,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                     ? isHardened
                       ? 'var(--vg-accent-on-dark)'
                       : 'var(--vg-danger-dark)'
-                    : 'var(--vg-band-border)';
+                    : 'var(--vg-hairline-strong)';
                   const indexColor = isHighlight
                     ? isHardened
                       ? 'var(--vg-accent-on-dark)'
@@ -321,10 +322,10 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                         y="30"
                         width="140"
                         height="96"
-                        rx="8"
-                        fill="var(--vg-band)"
+                        rx="4"
+                        fill="#171A20"
                         stroke={borderColor}
-                        strokeWidth={isHighlight ? 1.8 : 1.2}
+                        strokeWidth={isHighlight ? 2.2 : 1.5}
                       />
                       <text
                         x={x + 14}
@@ -403,10 +404,10 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-lg p-6 sm:p-7 surface-band-card">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-[4px] p-6 sm:p-7 surface-band-card">
             <div>
               <h3
-                className="font-editorial text-2xl font-medium leading-snug tracking-tight"
+                className="font-editorial text-2xl font-bold leading-snug tracking-[-0.02em]"
                 style={{ color: 'var(--vg-band-ink)' }}
               >
                 {scenario.title}
@@ -419,7 +420,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                 className="mt-6 border-t pt-5"
                 style={{ borderColor: 'var(--vg-band-border)' }}
               >
-                <div className="text-xs font-semibold" style={{ color: 'var(--vg-band-ink)' }}>
+                <div className="text-xs font-bold uppercase tracking-[0.06em]" style={{ color: 'var(--vg-band-ink)' }}>
                   What You Receive
                 </div>
                 <ul className="mt-3 space-y-2.5">
@@ -448,7 +449,7 @@ export function DefenseShowcase({ onDiscussTrack }: DefenseShowcaseProps) {
                   summary: `Focus area: ${scenario.tabLabel}\nObjective: ${scenario.title}`,
                 })
               }
-              className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer bg-[var(--vg-band-ink)] text-[var(--vg-band)] hover:bg-[var(--vg-accent-on-dark)]"
+              className="btn-dark mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-semibold cursor-pointer"
             >
               Discuss a Similar Scope
               <ArrowRight className="h-4 w-4" />

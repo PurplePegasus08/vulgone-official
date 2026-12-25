@@ -91,9 +91,9 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 lg:py-28 border-t"
+      className="py-24 sm:py-28 lg:py-32 border-t"
       style={{
-        backgroundColor: 'var(--vg-canvas)',
+        backgroundColor: 'var(--vg-surface-alt)',
         borderColor: 'var(--vg-hairline)',
       }}
     >
@@ -101,11 +101,11 @@ export function ContactSection({
         <Reveal>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--vg-accent)' }}>
                 Start a Conversation
               </p>
               <h2
-                className="mt-2 font-editorial text-3xl font-medium tracking-[-0.02em] sm:text-[2.4rem] leading-[1.14]"
+                className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
               >
                 Scope an engagement or talk directly with our researchers.
@@ -189,7 +189,7 @@ export function ContactSection({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="surface-card rounded-lg p-6 sm:p-8">
+              <div className="surface-card rounded-[4px] p-6 sm:p-8">
                 {receipt ? (
                   <div className="py-4">
                     <div className="flex items-center gap-3">
@@ -294,10 +294,10 @@ export function ContactSection({
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Full name"
-                          className="mt-1.5 w-full rounded-md px-3 py-2.5 text-sm placeholder:opacity-65"
+                          className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-sm placeholder:text-[#B6C0CE] placeholder:opacity-100"
                           style={{
                             backgroundColor: 'var(--vg-canvas)',
-                            border: '1px solid var(--vg-hairline)',
+                            border: '1px solid var(--vg-hairline-strong)',
                             color: 'var(--vg-ink)',
                           }}
                         />
@@ -318,10 +318,10 @@ export function ContactSection({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@company.com"
-                          className="mt-1.5 w-full rounded-md px-3 py-2.5 text-sm placeholder:opacity-65"
+                          className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-sm placeholder:text-[#B6C0CE] placeholder:opacity-100"
                           style={{
                             backgroundColor: 'var(--vg-canvas)',
-                            border: '1px solid var(--vg-hairline)',
+                            border: '1px solid var(--vg-hairline-strong)',
                             color: 'var(--vg-ink)',
                           }}
                         />
@@ -343,10 +343,10 @@ export function ContactSection({
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="Company or team"
-                          className="mt-1.5 w-full rounded-md px-3 py-2.5 text-sm placeholder:opacity-65"
+                          className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-sm placeholder:text-[#B6C0CE] placeholder:opacity-100"
                           style={{
                             backgroundColor: 'var(--vg-canvas)',
-                            border: '1px solid var(--vg-hairline)',
+                            border: '1px solid var(--vg-hairline-strong)',
                             color: 'var(--vg-ink)',
                           }}
                         />
@@ -364,10 +364,10 @@ export function ContactSection({
                           id="inq-track"
                           value={serviceTrack}
                           onChange={(e) => setServiceTrack(e.target.value)}
-                          className="mt-1.5 w-full rounded-md px-3 py-2.5 text-sm"
+                          className="mt-1.5 w-full rounded-[3px] px-3 py-2.5 text-sm"
                           style={{
                             backgroundColor: 'var(--vg-canvas)',
-                            border: '1px solid var(--vg-hairline)',
+                            border: '1px solid var(--vg-hairline-strong)',
                             color: 'var(--vg-ink)',
                           }}
                         >
@@ -394,10 +394,10 @@ export function ContactSection({
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Share what you are building, target systems or AI pipelines, and preferred timing..."
-                        className="mt-1.5 w-full resize-y rounded-md px-3 py-2.5 text-sm leading-relaxed placeholder:opacity-65"
+                        className="mt-1.5 w-full resize-y rounded-[3px] px-3 py-2.5 text-sm leading-relaxed placeholder:text-[#B6C0CE] placeholder:opacity-100"
                         style={{
                           backgroundColor: 'var(--vg-canvas)',
-                          border: '1px solid var(--vg-hairline)',
+                          border: '1px solid var(--vg-hairline-strong)',
                           color: 'var(--vg-ink)',
                         }}
                       />
@@ -427,7 +427,7 @@ export function ContactSection({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer"
+                        className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[3px] px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer"
                       >
                         {submitting ? (
                           <>

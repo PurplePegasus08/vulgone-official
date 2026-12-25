@@ -47,19 +47,19 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
     <header
       className="sticky top-0 z-40 w-full backdrop-blur-md transition-colors duration-200"
       style={{
-        backgroundColor: scrolled ? 'var(--vg-canvas-header)' : 'transparent',
-        borderBottom: `1px solid ${scrolled ? 'var(--vg-hairline)' : 'transparent'}`,
+        backgroundColor: scrolled ? 'rgba(30, 34, 40, 0.96)' : 'rgba(30, 34, 40, 0.90)',
+        borderBottom: '1px solid var(--vg-hairline)',
       }}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
-        {/* Zone 1: Single clean text wordmark */}
+        {/* Zone 1: Clean wordmark with burnt orange dot */}
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, 'top')}
-          className="font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0"
+          className="font-display text-lg font-extrabold tracking-[-0.025em] whitespace-nowrap shrink-0"
           style={{ color: 'var(--vg-ink)' }}
         >
-          Vulgone
+          Vulgone<span style={{ color: 'var(--vg-accent)' }}>.</span>
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}
@@ -73,7 +73,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
               key={link.label}
               href={`#${link.target}`}
               onClick={(e) => handleLinkClick(e, link.target, link.opensDisclosure)}
-              className="relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--vg-ink)] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--vg-ink)] after:transition-transform after:duration-200 hover:after:scale-x-100"
+              className="relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--vg-accent)] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--vg-accent)] after:transition-transform after:duration-200 hover:after:scale-x-100"
             >
               {link.label}
             </a>
@@ -85,7 +85,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
           <button
             type="button"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="btn-primary hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-dark hidden sm:inline-flex items-center justify-center rounded-[3px] px-4 py-2 text-xs font-semibold tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Contact Us
           </button>
@@ -95,7 +95,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] md:hidden cursor-pointer"
             style={{
               backgroundColor: 'var(--vg-surface)',
               border: '1px solid var(--vg-hairline)',
@@ -135,7 +135,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
           <button
             type="button"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="btn-primary mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold cursor-pointer"
+            className="btn-dark mt-4 flex min-h-[44px] w-full items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-semibold cursor-pointer"
           >
             Contact Us
           </button>

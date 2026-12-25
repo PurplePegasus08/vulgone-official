@@ -5,35 +5,36 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-const OBSIDIAN_PALETTE = {
-  bgStart: '#0F1115',
-  bgMid: '#0A0B0E',
-  bgEnd: '#111419',
-  grid: 'rgba(226, 232, 240, 0.042)',
-  ringOuter: 'rgba(226, 232, 240, 0.14)',
-  ringAccent: 'rgba(241, 245, 249, 0.34)',
-  facetDark: (a: number) => `rgba(226, 232, 240, ${a})`,
-  facetAccent: (a: number) => `rgba(241, 245, 249, ${a * 0.78})`,
-  edgeBase: 'rgba(226, 232, 240, 0.14)',
-  edgeAccent: 'rgba(241, 245, 249, 0.36)',
-  packetBase: '#94A0B2',
-  packetAccent: '#F5F7FA',
-  packetHalo: 'rgba(241, 245, 249, 0.18)',
-  nodeHalo: 'rgba(241, 245, 249, 0.24)',
-  nodeShell: '#121418',
-  nodeStrokeBase: 'rgba(226, 232, 240, 0.26)',
-  nodeStrokeAccent: 'rgba(245, 247, 250, 0.72)',
-  nodeCoreBase: '#A0A7B4',
-  nodeCoreAccent: '#FFFFFF',
-  waveBg: '#0E1014',
-  waveAccent: '#F1F3F6',
-  waveDark: (ratio: number) => `rgba(214, 220, 230, ${0.26 + (ratio - 0.5) * 0.78})`,
-  waveLight: (ratio: number) => `rgba(148, 160, 178, ${0.12 + ratio * 0.22})`,
+const DARK_INK_PALETTE = {
+  bgStart: '#171A20',
+  bgMid: '#15181E',
+  bgEnd: '#1B1F26',
+  grid: 'rgba(182, 192, 206, 0.11)',
+  ringOuter: 'rgba(243, 245, 248, 0.34)',
+  ringAccent: 'rgba(240, 124, 74, 0.85)',
+  facetDark: (a: number) => `rgba(216, 222, 232, ${a * 1.9})`,
+  facetAccent: (a: number) => `rgba(240, 124, 74, ${a * 1.9})`,
+  edgeBase: 'rgba(216, 222, 232, 0.32)',
+  edgeAccent: 'rgba(240, 124, 74, 0.78)',
+  packetBase: '#D8DEE8',
+  packetAccent: '#F07C4A',
+  packetHalo: 'rgba(240, 124, 74, 0.30)',
+  nodeHalo: 'rgba(240, 124, 74, 0.48)',
+  nodeShell: '#1E2228',
+  nodeStrokeBase: 'rgba(243, 245, 248, 0.68)',
+  nodeStrokeAccent: '#F07C4A',
+  nodeCoreBase: '#F3F5F8',
+  nodeCoreAccent: '#F07C4A',
+  waveBg: '#171A20',
+  waveAccent: '#F07C4A',
+  waveDark: (ratio: number) => `rgba(243, 245, 248, ${0.42 + (ratio - 0.5) * 0.56})`,
+  waveLight: (ratio: number) => `rgba(182, 192, 206, ${0.28 + ratio * 0.32})`,
 } as const;
 
 /**
- * Hero high-DPI canvas: Matte obsidian lattice with crisp silver nodes,
- * unchanged motion paths, speed, mouse parallax, and parent-observed ResizeObserver fix.
+ * Hero high-DPI canvas: Bold soft dark-ink cryptographic lattice with crisp
+ * chalk geometry, restrained burnt orange accents, calm speed, mouse parallax,
+ * and parent-observed ResizeObserver fix.
  */
 export function CryptoLatticeCanvas({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -67,7 +68,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
       to: number;
       progress: number;
       speed: number;
-      cobalt: boolean;
+      accent: boolean;
     }
 
     const nodes: LatticeNode[] = [];
@@ -84,7 +85,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
           baseY: ny,
           z: (Math.sin(c * 1.1 + r * 0.9) * 0.5 + 0.5) * 0.8 + (1 - dist) * 0.25,
           phase: c * 0.75 + r * 1.05,
-          radius: dist < 0.28 ? 4.4 : 3.0,
+          radius: dist < 0.28 ? 4.8 : 3.4,
           accent: (r === 1 && c === 2) || (r === 2 && c === 1) || (r === 2 && c === 3),
         });
       }
@@ -100,14 +101,14 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
       }
     }
 
-    const packets: Packet[] = Array.from({ length: 14 }, (_, idx) => {
+    const packets: Packet[] = Array.from({ length: 12 }, (_, idx) => {
       const edge = edges[(idx * 3) % edges.length];
       return {
         from: idx % 2 === 0 ? edge[0] : edge[1],
         to: idx % 2 === 0 ? edge[1] : edge[0],
         progress: (idx * 0.19) % 1,
-        speed: 0.0042 + (idx % 4) * 0.0014,
-        cobalt: idx % 3 === 0,
+        speed: 0.0024 + (idx % 4) * 0.0008,
+        accent: idx % 4 === 0,
       };
     });
 
@@ -134,10 +135,10 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
     };
 
     const draw = (timeMs: number) => {
-      const pal = OBSIDIAN_PALETTE;
-      const t = timeMs * 0.001;
-      mouseX += (targetMouseX - mouseX) * 0.06;
-      mouseY += (targetMouseY - mouseY) * 0.06;
+      const pal = DARK_INK_PALETTE;
+      const t = timeMs * 0.00068;
+      mouseX += (targetMouseX - mouseX) * 0.045;
+      mouseY += (targetMouseY - mouseY) * 0.045;
 
       const bgGrad = ctx.createLinearGradient(0, 0, width, height);
       bgGrad.addColorStop(0, pal.bgStart);
@@ -148,7 +149,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
 
       ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
-      const step = 36;
+      const step = 40;
       for (let x = step; x < width; x += step) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -162,24 +163,24 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
         ctx.stroke();
       }
 
-      const cx = width * 0.5 + mouseX * 10;
-      const cy = height * 0.5 + mouseY * 8;
+      const cx = width * 0.5 + mouseX * 9;
+      const cy = height * 0.5 + mouseY * 7;
       const ringBase = Math.min(width, height) * 0.37;
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(t * 0.09);
+      ctx.rotate(t * 0.08);
       ctx.strokeStyle = pal.ringOuter;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 8]);
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 9]);
       ctx.beginPath();
       ctx.arc(0, 0, ringBase, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.rotate(-t * 0.16);
+      ctx.rotate(-t * 0.14);
       ctx.strokeStyle = pal.ringAccent;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.arc(0, 0, ringBase * 0.82, 0.4, Math.PI * 0.92);
       ctx.stroke();
@@ -191,10 +192,10 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
       const scaleX = width * 0.95;
       const scaleY = height * 0.92;
       const projected = nodes.map((n) => {
-        const floatX = Math.sin(t * 0.85 + n.phase) * 7;
-        const floatY = Math.cos(t * 0.72 + n.phase * 1.2) * 6;
-        const parX = mouseX * (8 + n.z * 16);
-        const parY = mouseY * (6 + n.z * 14);
+        const floatX = Math.sin(t * 0.8 + n.phase) * 6;
+        const floatY = Math.cos(t * 0.68 + n.phase * 1.2) * 5;
+        const parX = mouseX * (7 + n.z * 14);
+        const parY = mouseY * (5 + n.z * 12);
         return {
           x: width * 0.5 + n.baseX * scaleX + floatX + parX,
           y: height * 0.5 + n.baseY * scaleY + floatY + parY,
@@ -204,7 +205,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
         };
       });
 
-      const facetAlpha = 0.03 + Math.sin(t * 0.6) * 0.01;
+      const facetAlpha = 0.032 + Math.sin(t * 0.55) * 0.01;
       ctx.fillStyle = pal.facetDark(facetAlpha);
       if (projected.length > 12) {
         ctx.beginPath();
@@ -214,7 +215,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = pal.facetAccent(0.065 + Math.cos(t * 0.8) * 0.02);
+        ctx.fillStyle = pal.facetAccent(0.055 + Math.cos(t * 0.7) * 0.016);
         ctx.beginPath();
         ctx.moveTo(projected[7].x, projected[7].y);
         ctx.lineTo(projected[8].x, projected[8].y);
@@ -228,7 +229,7 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
         const b = projected[j];
         const isAccent = a.accent && b.accent;
         ctx.strokeStyle = isAccent ? pal.edgeAccent : pal.edgeBase;
-        ctx.lineWidth = isAccent ? 1.4 : 1;
+        ctx.lineWidth = isAccent ? 1.8 : 1.3;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -251,13 +252,13 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
         const py = a.y + (b.y - a.y) * p.progress;
 
         ctx.beginPath();
-        ctx.arc(px, py, p.cobalt ? 3.2 : 2.3, 0, Math.PI * 2);
-        ctx.fillStyle = p.cobalt ? pal.packetAccent : pal.packetBase;
+        ctx.arc(px, py, p.accent ? 3.5 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = p.accent ? pal.packetAccent : pal.packetBase;
         ctx.fill();
 
-        if (p.cobalt) {
+        if (p.accent) {
           ctx.beginPath();
-          ctx.arc(px, py, 7, 0, Math.PI * 2);
+          ctx.arc(px, py, 8, 0, Math.PI * 2);
           ctx.fillStyle = pal.packetHalo;
           ctx.fill();
         }
@@ -265,24 +266,24 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
 
       for (const n of projected) {
         if (n.accent) {
-          const halo = 11 + Math.sin(t * 2 + n.x * 0.01) * 3;
+          const halo = 12 + Math.sin(t * 1.8 + n.x * 0.01) * 2.5;
           ctx.beginPath();
           ctx.arc(n.x, n.y, halo, 0, Math.PI * 2);
           ctx.strokeStyle = pal.nodeHalo;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius + 3, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.radius + 3.2, 0, Math.PI * 2);
         ctx.fillStyle = pal.nodeShell;
         ctx.fill();
         ctx.strokeStyle = n.accent ? pal.nodeStrokeAccent : pal.nodeStrokeBase;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.65;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius * 0.72, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.radius * 0.7, 0, Math.PI * 2);
         ctx.fillStyle = n.accent ? pal.nodeCoreAccent : pal.nodeCoreBase;
         ctx.fill();
       }
@@ -339,14 +340,14 @@ export function CryptoLatticeCanvas({ className = '' }: { className?: string }) 
 }
 
 /**
- * Animated SVG visual for the featured Cybersecurity capability card.
+ * Bold soft dark-ink animated SVG visual for the featured Cybersecurity capability card.
  */
 export function LayeredShieldMotion() {
   return (
     <div
       className="relative flex h-full w-full items-center justify-center overflow-hidden p-6"
       style={{
-        background: 'linear-gradient(135deg, #0D0F13 0%, #14171D 55%, #0F1115 100%)',
+        backgroundColor: '#171A20',
       }}
       aria-hidden="true"
     >
@@ -355,32 +356,32 @@ export function LayeredShieldMotion() {
           <style>{`
             @keyframes vg-spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
             @keyframes vg-spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-            @keyframes vg-pulse-ring { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.04); } }
-            .vg-cw { transform-origin: 140px 110px; animation: vg-spin-cw 22s linear infinite; }
-            .vg-ccw { transform-origin: 140px 110px; animation: vg-spin-ccw 16s linear infinite; }
-            .vg-pulse { transform-origin: 140px 110px; animation: vg-pulse-ring 4.2s ease-in-out infinite; }
+            @keyframes vg-pulse-ring { 0%, 100% { opacity: 0.72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+            .vg-cw { transform-origin: 140px 110px; animation: vg-spin-cw 34s linear infinite; }
+            .vg-ccw { transform-origin: 140px 110px; animation: vg-spin-ccw 24s linear infinite; }
+            .vg-pulse { transform-origin: 140px 110px; animation: vg-pulse-ring 5.5s ease-in-out infinite; }
             @media (prefers-reduced-motion: reduce) {
               .vg-cw, .vg-ccw, .vg-pulse { animation: none; }
             }
           `}</style>
         </defs>
 
-        <line x1="20" y1="110" x2="260" y2="110" stroke="#E6EAF0" strokeOpacity="0.08" />
-        <line x1="140" y1="14" x2="140" y2="206" stroke="#E6EAF0" strokeOpacity="0.08" />
+        <line x1="20" y1="110" x2="260" y2="110" stroke="#454F5E" strokeWidth="1.2" />
+        <line x1="140" y1="14" x2="140" y2="206" stroke="#454F5E" strokeWidth="1.2" />
 
-        <circle cx="140" cy="110" r="82" fill="none" stroke="#E6EAF0" strokeOpacity="0.14" strokeWidth="1" />
+        <circle cx="140" cy="110" r="82" fill="none" stroke="#647185" strokeWidth="1.3" />
         <g className="vg-cw">
           <circle
             cx="140"
             cy="110"
             r="68"
             fill="none"
-            stroke="#94A0B2"
-            strokeOpacity="0.38"
-            strokeWidth="2.2"
+            stroke="#D8DEE8"
+            strokeOpacity="0.68"
+            strokeWidth="2.4"
             strokeDasharray="34 14 8 14"
           />
-          <circle cx="208" cy="110" r="3" fill="#E6EAF0" />
+          <circle cx="208" cy="110" r="4" fill="#F07C4A" />
         </g>
 
         <g className="vg-ccw">
@@ -389,8 +390,8 @@ export function LayeredShieldMotion() {
             cy="110"
             r="50"
             fill="none"
-            stroke="#F1F3F6"
-            strokeWidth="2.2"
+            stroke="#F3F5F8"
+            strokeWidth="2.6"
             strokeDasharray="58 100"
             strokeLinecap="round"
           />
@@ -399,9 +400,8 @@ export function LayeredShieldMotion() {
             cy="110"
             r="50"
             fill="none"
-            stroke="#E6EAF0"
-            strokeOpacity="0.16"
-            strokeWidth="1.2"
+            stroke="#454F5E"
+            strokeWidth="1.5"
           />
         </g>
 
@@ -410,21 +410,21 @@ export function LayeredShieldMotion() {
           cx="140"
           cy="110"
           r="33"
-          fill="#121418"
-          stroke="#E6EAF0"
-          strokeOpacity="0.28"
-          strokeWidth="1.4"
+          fill="#242930"
+          stroke="#D8DEE8"
+          strokeOpacity="0.65"
+          strokeWidth="1.8"
         />
 
         <path
           d="M140 94 L154 100 V112 C154 121.5 147.8 128.5 140 131.5 C132.2 128.5 126 121.5 126 112 V100 Z"
-          fill="#E6EAF0"
+          fill="#F3F5F8"
         />
         <path
           d="M135 112.5 L138.6 116 L145.8 108.4"
           fill="none"
-          stroke="#090A0C"
-          strokeWidth="2"
+          stroke="#171A20"
+          strokeWidth="2.3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -434,14 +434,14 @@ export function LayeredShieldMotion() {
 }
 
 /**
- * Animated SVG visual for the featured AI & RAG capability card.
+ * Bold soft dark-ink animated SVG visual for the featured AI & RAG capability card.
  */
 export function NeuralTopologyMotion() {
   return (
     <div
       className="relative flex h-full w-full items-center justify-center overflow-hidden p-6"
       style={{
-        background: 'linear-gradient(135deg, #0D0F13 0%, #14171D 55%, #0F1115 100%)',
+        backgroundColor: '#171A20',
       }}
       aria-hidden="true"
     >
@@ -449,19 +449,19 @@ export function NeuralTopologyMotion() {
         <defs>
           <style>{`
             @keyframes vg-flow { to { stroke-dashoffset: -28; } }
-            @keyframes vg-breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 0.45; } }
-            @keyframes vg-drift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-            .vg-line { stroke-dasharray: 6 8; animation: vg-flow 2.8s linear infinite; }
-            .vg-node-halo { transform-origin: 140px 110px; animation: vg-breathe 3.6s ease-in-out infinite; }
-            .vg-drift-a { animation: vg-drift 4.5s ease-in-out infinite; }
-            .vg-drift-b { animation: vg-drift 5.2s ease-in-out infinite reverse; }
+            @keyframes vg-breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.09); opacity: 0.45; } }
+            @keyframes vg-drift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+            .vg-line { stroke-dasharray: 5 9; animation: vg-flow 4.4s linear infinite; }
+            .vg-node-halo { transform-origin: 140px 110px; animation: vg-breathe 5.2s ease-in-out infinite; }
+            .vg-drift-a { animation: vg-drift 6.2s ease-in-out infinite; }
+            .vg-drift-b { animation: vg-drift 7.2s ease-in-out infinite reverse; }
             @media (prefers-reduced-motion: reduce) {
               .vg-line, .vg-node-halo, .vg-drift-a, .vg-drift-b { animation: none; }
             }
           `}</style>
         </defs>
 
-        <g stroke="#E6EAF0" strokeOpacity="0.16" strokeWidth="1.2">
+        <g stroke="#566275" strokeWidth="1.6">
           <line x1="48" y1="62" x2="140" y2="110" />
           <line x1="48" y1="158" x2="140" y2="110" />
           <line x1="92" y1="40" x2="140" y2="110" />
@@ -472,43 +472,43 @@ export function NeuralTopologyMotion() {
           <line x1="140" y1="110" x2="196" y2="42" />
         </g>
 
-        <line x1="48" y1="62" x2="140" y2="110" stroke="#F1F3F6" strokeWidth="1.6" className="vg-line" />
-        <line x1="140" y1="110" x2="232" y2="72" stroke="#F1F3F6" strokeWidth="1.6" className="vg-line" />
-        <line x1="92" y1="180" x2="140" y2="110" stroke="#CBD5E1" strokeOpacity="0.8" strokeWidth="1.5" className="vg-line" />
+        <line x1="48" y1="62" x2="140" y2="110" stroke="#F07C4A" strokeWidth="2.3" className="vg-line" />
+        <line x1="140" y1="110" x2="232" y2="72" stroke="#F3F5F8" strokeWidth="2.3" className="vg-line" />
+        <line x1="92" y1="180" x2="140" y2="110" stroke="#B6C0CE" strokeWidth="2.0" className="vg-line" />
 
         <g className="vg-drift-a">
-          <circle cx="48" cy="62" r="8" fill="#121418" stroke="#E6EAF0" strokeWidth="1.4" />
-          <circle cx="48" cy="62" r="3" fill="#FFFFFF" />
-          <circle cx="196" cy="42" r="7" fill="#121418" stroke="#94A0B2" strokeOpacity="0.55" strokeWidth="1.3" />
-          <circle cx="196" cy="42" r="2.5" fill="#94A0B2" />
-          <circle cx="232" cy="148" r="8" fill="#121418" stroke="#94A0B2" strokeOpacity="0.6" strokeWidth="1.4" />
-          <circle cx="232" cy="148" r="2.8" fill="#CBD5E1" />
+          <circle cx="48" cy="62" r="8.5" fill="#1E2228" stroke="#F07C4A" strokeWidth="2.1" />
+          <circle cx="48" cy="62" r="3.4" fill="#F07C4A" />
+          <circle cx="196" cy="42" r="7.5" fill="#1E2228" stroke="#B6C0CE" strokeWidth="1.8" />
+          <circle cx="196" cy="42" r="2.8" fill="#D8DEE8" />
+          <circle cx="232" cy="148" r="8.5" fill="#1E2228" stroke="#D8DEE8" strokeWidth="1.9" />
+          <circle cx="232" cy="148" r="3.2" fill="#F3F5F8" />
         </g>
 
         <g className="vg-drift-b">
-          <circle cx="48" cy="158" r="7" fill="#121418" stroke="#94A0B2" strokeOpacity="0.5" strokeWidth="1.3" />
-          <circle cx="48" cy="158" r="2.5" fill="#94A0B2" />
-          <circle cx="92" cy="40" r="6.5" fill="#121418" stroke="#94A0B2" strokeOpacity="0.45" strokeWidth="1.3" />
-          <circle cx="92" cy="180" r="8" fill="#121418" stroke="#E6EAF0" strokeOpacity="0.68" strokeWidth="1.4" />
-          <circle cx="92" cy="180" r="2.8" fill="#E6EAF0" />
-          <circle cx="232" cy="72" r="9" fill="#121418" stroke="#FFFFFF" strokeWidth="1.6" />
-          <circle cx="232" cy="72" r="3.4" fill="#FFFFFF" />
-          <circle cx="196" cy="180" r="6.5" fill="#121418" stroke="#94A0B2" strokeOpacity="0.45" strokeWidth="1.3" />
+          <circle cx="48" cy="158" r="7.5" fill="#1E2228" stroke="#B6C0CE" strokeWidth="1.8" />
+          <circle cx="48" cy="158" r="2.8" fill="#D8DEE8" />
+          <circle cx="92" cy="40" r="7" fill="#1E2228" stroke="#8C99AC" strokeWidth="1.6" />
+          <circle cx="92" cy="180" r="8.5" fill="#1E2228" stroke="#F3F5F8" strokeWidth="1.9" />
+          <circle cx="92" cy="180" r="3.2" fill="#F3F5F8" />
+          <circle cx="232" cy="72" r="9.5" fill="#1E2228" stroke="#F3F5F8" strokeWidth="2.2" />
+          <circle cx="232" cy="72" r="3.6" fill="#F07C4A" />
+          <circle cx="196" cy="180" r="7" fill="#1E2228" stroke="#8C99AC" strokeWidth="1.6" />
         </g>
 
-        <circle cx="140" cy="110" r="28" fill="none" stroke="#E6EAF0" strokeOpacity="0.28" strokeWidth="1.4" className="vg-node-halo" />
+        <circle cx="140" cy="110" r="28" fill="none" stroke="#F07C4A" strokeOpacity="0.68" strokeWidth="1.8" className="vg-node-halo" />
         <polygon
           points="140,88 159,99 159,121 140,132 121,121 121,99"
-          fill="#E6EAF0"
+          fill="#F3F5F8"
         />
-        <circle cx="140" cy="110" r="6" fill="#090A0C" />
+        <circle cx="140" cy="110" r="6" fill="#171A20" />
       </svg>
     </div>
   );
 }
 
 /**
- * High-DPI Canvas wave contour animation for the Threat Intelligence header.
+ * Bold soft dark-ink Canvas wave contour animation for the Threat Intelligence header.
  */
 export function SignalWaveformCanvas({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -547,8 +547,8 @@ export function SignalWaveformCanvas({ className = '' }: { className?: string })
     };
 
     const draw = (timeMs: number) => {
-      const pal = OBSIDIAN_PALETTE;
-      const t = timeMs * 0.0011;
+      const pal = DARK_INK_PALETTE;
+      const t = timeMs * 0.00065;
       ctx.fillStyle = pal.waveBg;
       ctx.fillRect(0, 0, width, height);
 
@@ -566,8 +566,8 @@ export function SignalWaveformCanvas({ className = '' }: { className?: string })
           const nx = s / segments;
           const envelope = Math.sin(nx * Math.PI);
           const wave =
-            Math.sin(nx * 6.5 - t + i * 0.28) * 14 * envelope +
-            Math.cos(nx * 11 + t * 0.7 + i * 0.16) * 5 * envelope;
+            Math.sin(nx * 6.5 - t + i * 0.28) * 12 * envelope +
+            Math.cos(nx * 11 + t * 0.7 + i * 0.16) * 4 * envelope;
           const y = baseY + wave;
           if (s === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -578,7 +578,7 @@ export function SignalWaveformCanvas({ className = '' }: { className?: string })
           : isDark
             ? pal.waveDark(ratio)
             : pal.waveLight(ratio);
-        ctx.lineWidth = isAccent ? 2 : isDark ? 1.35 : 1;
+        ctx.lineWidth = isAccent ? 2.6 : isDark ? 1.75 : 1.3;
         ctx.stroke();
       }
 
