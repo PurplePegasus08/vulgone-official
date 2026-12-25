@@ -1,22 +1,14 @@
 import { CONTACT_INFO } from '../data/team';
-import { ThemeToggle, type VulgoneTheme } from './ThemeToggle';
 
 interface FooterProps {
-  theme: VulgoneTheme;
-  onThemeChange: (theme: VulgoneTheme) => void;
   onNavigate: (sectionId: string) => void;
   onOpenDisclosure: () => void;
 }
 
-export function Footer({
-  theme,
-  onThemeChange,
-  onNavigate,
-  onOpenDisclosure,
-}: FooterProps) {
+export function Footer({ onNavigate, onOpenDisclosure }: FooterProps) {
   return (
     <footer
-      className="on-dark border-t"
+      className="border-t"
       style={{
         backgroundColor: 'var(--vg-band)',
         color: 'var(--vg-band-muted)',
@@ -139,17 +131,14 @@ export function Footer({
         </div>
 
         <div
-          className="mt-12 flex flex-col items-start justify-between gap-4 border-t pt-6 text-xs sm:flex-row sm:items-center"
+          className="mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center"
           style={{
             borderColor: 'var(--vg-band-border)',
             color: 'var(--vg-band-subtle)',
           }}
         >
           <span>© {new Date().getFullYear()} Vulgone. All rights reserved.</span>
-          <div className="flex flex-wrap items-center gap-4">
-            <span>vulgone.com · Security Research &amp; AI Engineering</span>
-            <ThemeToggle theme={theme} onChange={onThemeChange} variant="dark" />
-          </div>
+          <span>vulgone.com · Security Research &amp; AI Engineering</span>
         </div>
       </div>
     </footer>

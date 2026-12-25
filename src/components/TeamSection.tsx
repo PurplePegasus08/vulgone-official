@@ -106,6 +106,7 @@ export function TeamSection({ onNotify }: { onNotify: (msg: string) => void }) {
                         style={{
                           backgroundColor: 'var(--vg-band)',
                           color: 'var(--vg-band-ink)',
+                          border: '1px solid var(--vg-hairline-strong)',
                         }}
                       >
                         {member.initials}

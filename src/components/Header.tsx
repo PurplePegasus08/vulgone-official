@@ -85,7 +85,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
           <button
             type="button"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
+            className="btn-primary hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             Contact Us
           </button>
@@ -135,7 +135,7 @@ export function Header({ onNavigate, onOpenDisclosure }: HeaderProps) {
           <button
             type="button"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
+            className="btn-primary mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold cursor-pointer"
           >
             Contact Us
           </button>

@@ -15,7 +15,6 @@ import {
 } from '../data/intel';
 import { Reveal } from './Reveal';
 import { SignalWaveformCanvas } from './SecurityMotion';
-import type { VulgoneTheme } from './ThemeToggle';
 
 interface SourceMeta {
   id: string;
@@ -49,10 +48,8 @@ function formatRelativeDate(iso: string): string {
 }
 
 export function ThreatIntelSection({
-  theme,
   onNotify,
 }: {
-  theme: VulgoneTheme;
   onNotify: (msg: string) => void;
 }) {
   const [liveItems, setLiveItems] = useState<IntelItem[]>([]);
@@ -235,7 +232,7 @@ export function ThreatIntelSection({
                   boxShadow: 'inset 0 1px 0 var(--vg-metallic-sheen), var(--vg-shadow-card)',
                 }}
               >
-                <SignalWaveformCanvas theme={theme} />
+                <SignalWaveformCanvas />
               </div>
             </div>
           </div>
@@ -267,8 +264,8 @@ export function ThreatIntelSection({
                   onClick={() => setFilter(option)}
                   className="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   style={{
-                    backgroundColor: active ? 'var(--vg-band)' : 'transparent',
-                    color: active ? 'var(--vg-band-ink)' : 'var(--vg-ink-muted)',
+                    backgroundColor: active ? '#E6EAF0' : 'transparent',
+                    color: active ? '#090A0C' : 'var(--vg-ink-muted)',
                   }}
                 >
                   {label}
@@ -625,7 +622,7 @@ export function ThreatIntelSection({
                       href={activeArticle.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
+                      className="btn-primary mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold"
                     >
                       Read Full Advisory at {activeArticle.source}
                       <ExternalLink className="h-3.5 w-3.5" />

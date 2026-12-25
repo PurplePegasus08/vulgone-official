@@ -1,84 +1,42 @@
 import { useEffect, useRef } from 'react';
-import type { VulgoneTheme } from './ThemeToggle';
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-const CANVAS_PALETTES = {
-  stone: {
-    bgStart: '#E8E2D9',
-    bgMid: '#DED7CC',
-    bgEnd: '#EBE6DE',
-    grid: 'rgba(48, 40, 33, 0.055)',
-    ringOuter: 'rgba(34, 30, 26, 0.17)',
-    ringAccent: 'rgba(107, 78, 55, 0.30)',
-    facetDark: (a: number) => `rgba(34, 30, 26, ${a + 0.01})`,
-    facetAccent: (a: number) => `rgba(107, 78, 55, ${a})`,
-    edgeBase: 'rgba(34, 30, 26, 0.18)',
-    edgeAccent: 'rgba(53, 79, 99, 0.34)',
-    packetBase: '#221E1A',
-    packetAccent: '#6B4E37',
-    packetHalo: 'rgba(107, 78, 55, 0.18)',
-    nodeHalo: 'rgba(107, 78, 55, 0.28)',
-    nodeShell: '#ECE7DF',
-    nodeStrokeBase: 'rgba(34, 30, 26, 0.30)',
-    nodeStrokeAccent: 'rgba(107, 78, 55, 0.62)',
-    nodeCoreBase: '#221E1A',
-    nodeCoreAccent: '#6B4E37',
-    waveBg: '#ECE7DF',
-    waveAccent: '#6B4E37',
-    waveDark: (ratio: number) => `rgba(34, 30, 26, ${0.30 + (ratio - 0.5) * 0.85})`,
-    waveLight: (ratio: number) => `rgba(90, 81, 71, ${0.14 + ratio * 0.24})`,
-  },
-  light: {
-    bgStart: '#F1F3F7',
-    bgMid: '#E9EDF3',
-    bgEnd: '#F5F7FA',
-    grid: 'rgba(20, 23, 29, 0.045)',
-    ringOuter: 'rgba(19, 22, 27, 0.14)',
-    ringAccent: 'rgba(20, 71, 230, 0.22)',
-    facetDark: (a: number) => `rgba(19, 22, 27, ${a})`,
-    facetAccent: (a: number) => `rgba(20, 71, 230, ${a})`,
-    edgeBase: 'rgba(19, 22, 27, 0.16)',
-    edgeAccent: 'rgba(20, 71, 230, 0.28)',
-    packetBase: '#13161B',
-    packetAccent: '#1447E6',
-    packetHalo: 'rgba(20, 71, 230, 0.14)',
-    nodeHalo: 'rgba(20, 71, 230, 0.22)',
-    nodeShell: '#FFFFFF',
-    nodeStrokeBase: 'rgba(19, 22, 27, 0.28)',
-    nodeStrokeAccent: 'rgba(20, 71, 230, 0.55)',
-    nodeCoreBase: '#13161B',
-    nodeCoreAccent: '#1447E6',
-    waveBg: '#FFFFFF',
-    waveAccent: '#1447E6',
-    waveDark: (ratio: number) => `rgba(19, 22, 27, ${0.28 + (ratio - 0.5) * 0.9})`,
-    waveLight: (ratio: number) => `rgba(85, 94, 109, ${0.12 + ratio * 0.22})`,
-  },
+const OBSIDIAN_PALETTE = {
+  bgStart: '#0F1115',
+  bgMid: '#0A0B0E',
+  bgEnd: '#111419',
+  grid: 'rgba(226, 232, 240, 0.042)',
+  ringOuter: 'rgba(226, 232, 240, 0.14)',
+  ringAccent: 'rgba(241, 245, 249, 0.34)',
+  facetDark: (a: number) => `rgba(226, 232, 240, ${a})`,
+  facetAccent: (a: number) => `rgba(241, 245, 249, ${a * 0.78})`,
+  edgeBase: 'rgba(226, 232, 240, 0.14)',
+  edgeAccent: 'rgba(241, 245, 249, 0.36)',
+  packetBase: '#94A0B2',
+  packetAccent: '#F5F7FA',
+  packetHalo: 'rgba(241, 245, 249, 0.18)',
+  nodeHalo: 'rgba(241, 245, 249, 0.24)',
+  nodeShell: '#121418',
+  nodeStrokeBase: 'rgba(226, 232, 240, 0.26)',
+  nodeStrokeAccent: 'rgba(245, 247, 250, 0.72)',
+  nodeCoreBase: '#A0A7B4',
+  nodeCoreAccent: '#FFFFFF',
+  waveBg: '#0E1014',
+  waveAccent: '#F1F3F6',
+  waveDark: (ratio: number) => `rgba(214, 220, 230, ${0.26 + (ratio - 0.5) * 0.78})`,
+  waveLight: (ratio: number) => `rgba(148, 160, 178, ${0.12 + ratio * 0.22})`,
 } as const;
 
 /**
- * Hero high-DPI canvas: Precision architectural glass-and-charcoal lattice
- * with smooth harmonic motion, subtle mouse parallax, and gliding packets.
- * Animation geometry, speed, and physics are untouched; only palette adapts to theme.
+ * Hero high-DPI canvas: Matte obsidian lattice with crisp silver nodes,
+ * unchanged motion paths, speed, mouse parallax, and parent-observed ResizeObserver fix.
  */
-export function CryptoLatticeCanvas({
-  className = '',
-  theme = 'stone',
-}: {
-  className?: string;
-  theme?: VulgoneTheme;
-}) {
+export function CryptoLatticeCanvas({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const themeRef = useRef<VulgoneTheme>(theme);
-  const redrawRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    themeRef.current = theme;
-    if (redrawRef.current) redrawRef.current();
-  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -176,7 +134,7 @@ export function CryptoLatticeCanvas({
     };
 
     const draw = (timeMs: number) => {
-      const pal = CANVAS_PALETTES[themeRef.current];
+      const pal = OBSIDIAN_PALETTE;
       const t = timeMs * 0.001;
       mouseX += (targetMouseX - mouseX) * 0.06;
       mouseY += (targetMouseY - mouseY) * 0.06;
@@ -343,10 +301,6 @@ export function CryptoLatticeCanvas({
       });
     };
 
-    redrawRef.current = () => {
-      if (reduced) draw(0);
-    };
-
     resize();
     const ro = new ResizeObserver(scheduleResize);
     ro.observe(canvas.parentElement ?? canvas);
@@ -367,7 +321,6 @@ export function CryptoLatticeCanvas({
     draw(0);
 
     return () => {
-      redrawRef.current = null;
       cancelAnimationFrame(rafId);
       if (resizeRafId) cancelAnimationFrame(resizeRafId);
       ro.disconnect();
@@ -387,15 +340,13 @@ export function CryptoLatticeCanvas({
 
 /**
  * Animated SVG visual for the featured Cybersecurity capability card.
- * Uses CSS variables so stroke/fill harmonize across Stone and Light themes.
  */
 export function LayeredShieldMotion() {
   return (
     <div
       className="relative flex h-full w-full items-center justify-center overflow-hidden p-6"
       style={{
-        background:
-          'linear-gradient(135deg, var(--vg-surface-alt) 0%, var(--vg-surface-muted) 55%, var(--vg-surface) 100%)',
+        background: 'linear-gradient(135deg, #0D0F13 0%, #14171D 55%, #0F1115 100%)',
       }}
       aria-hidden="true"
     >
@@ -414,22 +365,22 @@ export function LayeredShieldMotion() {
           `}</style>
         </defs>
 
-        <line x1="20" y1="110" x2="260" y2="110" stroke="var(--vg-ink)" strokeOpacity="0.08" />
-        <line x1="140" y1="14" x2="140" y2="206" stroke="var(--vg-ink)" strokeOpacity="0.08" />
+        <line x1="20" y1="110" x2="260" y2="110" stroke="#E6EAF0" strokeOpacity="0.08" />
+        <line x1="140" y1="14" x2="140" y2="206" stroke="#E6EAF0" strokeOpacity="0.08" />
 
-        <circle cx="140" cy="110" r="82" fill="none" stroke="var(--vg-ink)" strokeOpacity="0.14" strokeWidth="1" />
+        <circle cx="140" cy="110" r="82" fill="none" stroke="#E6EAF0" strokeOpacity="0.14" strokeWidth="1" />
         <g className="vg-cw">
           <circle
             cx="140"
             cy="110"
             r="68"
             fill="none"
-            stroke="var(--vg-ink)"
-            strokeOpacity="0.34"
+            stroke="#94A0B2"
+            strokeOpacity="0.38"
             strokeWidth="2.2"
             strokeDasharray="34 14 8 14"
           />
-          <circle cx="208" cy="110" r="3" fill="var(--vg-ink)" />
+          <circle cx="208" cy="110" r="3" fill="#E6EAF0" />
         </g>
 
         <g className="vg-ccw">
@@ -438,8 +389,8 @@ export function LayeredShieldMotion() {
             cy="110"
             r="50"
             fill="none"
-            stroke="var(--vg-accent)"
-            strokeWidth="2.4"
+            stroke="#F1F3F6"
+            strokeWidth="2.2"
             strokeDasharray="58 100"
             strokeLinecap="round"
           />
@@ -448,8 +399,8 @@ export function LayeredShieldMotion() {
             cy="110"
             r="50"
             fill="none"
-            stroke="var(--vg-ink)"
-            strokeOpacity="0.2"
+            stroke="#E6EAF0"
+            strokeOpacity="0.16"
             strokeWidth="1.2"
           />
         </g>
@@ -459,20 +410,20 @@ export function LayeredShieldMotion() {
           cx="140"
           cy="110"
           r="33"
-          fill="var(--vg-surface)"
-          stroke="var(--vg-ink)"
+          fill="#121418"
+          stroke="#E6EAF0"
           strokeOpacity="0.28"
           strokeWidth="1.4"
         />
 
         <path
           d="M140 94 L154 100 V112 C154 121.5 147.8 128.5 140 131.5 C132.2 128.5 126 121.5 126 112 V100 Z"
-          fill="var(--vg-ink)"
+          fill="#E6EAF0"
         />
         <path
           d="M135 112.5 L138.6 116 L145.8 108.4"
           fill="none"
-          stroke="var(--vg-surface)"
+          stroke="#090A0C"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -484,15 +435,13 @@ export function LayeredShieldMotion() {
 
 /**
  * Animated SVG visual for the featured AI & RAG capability card.
- * Uses CSS variables so colors stay harmonious across Stone and Light themes.
  */
 export function NeuralTopologyMotion() {
   return (
     <div
       className="relative flex h-full w-full items-center justify-center overflow-hidden p-6"
       style={{
-        background:
-          'linear-gradient(135deg, var(--vg-surface-alt) 0%, var(--vg-surface-muted) 55%, var(--vg-surface) 100%)',
+        background: 'linear-gradient(135deg, #0D0F13 0%, #14171D 55%, #0F1115 100%)',
       }}
       aria-hidden="true"
     >
@@ -512,7 +461,7 @@ export function NeuralTopologyMotion() {
           `}</style>
         </defs>
 
-        <g stroke="var(--vg-ink)" strokeOpacity="0.18" strokeWidth="1.2">
+        <g stroke="#E6EAF0" strokeOpacity="0.16" strokeWidth="1.2">
           <line x1="48" y1="62" x2="140" y2="110" />
           <line x1="48" y1="158" x2="140" y2="110" />
           <line x1="92" y1="40" x2="140" y2="110" />
@@ -523,36 +472,36 @@ export function NeuralTopologyMotion() {
           <line x1="140" y1="110" x2="196" y2="42" />
         </g>
 
-        <line x1="48" y1="62" x2="140" y2="110" stroke="var(--vg-signal)" strokeWidth="1.8" className="vg-line" />
-        <line x1="140" y1="110" x2="232" y2="72" stroke="var(--vg-signal)" strokeWidth="1.8" className="vg-line" />
-        <line x1="92" y1="180" x2="140" y2="110" stroke="var(--vg-accent)" strokeOpacity="0.78" strokeWidth="1.5" className="vg-line" />
+        <line x1="48" y1="62" x2="140" y2="110" stroke="#F1F3F6" strokeWidth="1.6" className="vg-line" />
+        <line x1="140" y1="110" x2="232" y2="72" stroke="#F1F3F6" strokeWidth="1.6" className="vg-line" />
+        <line x1="92" y1="180" x2="140" y2="110" stroke="#CBD5E1" strokeOpacity="0.8" strokeWidth="1.5" className="vg-line" />
 
         <g className="vg-drift-a">
-          <circle cx="48" cy="62" r="8" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeWidth="1.5" />
-          <circle cx="48" cy="62" r="3" fill="var(--vg-accent)" />
-          <circle cx="196" cy="42" r="7" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeOpacity="0.5" strokeWidth="1.3" />
-          <circle cx="196" cy="42" r="2.5" fill="var(--vg-ink)" />
-          <circle cx="232" cy="148" r="8" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeOpacity="0.55" strokeWidth="1.4" />
-          <circle cx="232" cy="148" r="2.8" fill="var(--vg-ink)" />
+          <circle cx="48" cy="62" r="8" fill="#121418" stroke="#E6EAF0" strokeWidth="1.4" />
+          <circle cx="48" cy="62" r="3" fill="#FFFFFF" />
+          <circle cx="196" cy="42" r="7" fill="#121418" stroke="#94A0B2" strokeOpacity="0.55" strokeWidth="1.3" />
+          <circle cx="196" cy="42" r="2.5" fill="#94A0B2" />
+          <circle cx="232" cy="148" r="8" fill="#121418" stroke="#94A0B2" strokeOpacity="0.6" strokeWidth="1.4" />
+          <circle cx="232" cy="148" r="2.8" fill="#CBD5E1" />
         </g>
 
         <g className="vg-drift-b">
-          <circle cx="48" cy="158" r="7" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeOpacity="0.45" strokeWidth="1.3" />
-          <circle cx="48" cy="158" r="2.5" fill="var(--vg-ink)" />
-          <circle cx="92" cy="40" r="6.5" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeOpacity="0.45" strokeWidth="1.3" />
-          <circle cx="92" cy="180" r="8" fill="var(--vg-surface)" stroke="var(--vg-accent)" strokeOpacity="0.65" strokeWidth="1.4" />
-          <circle cx="92" cy="180" r="2.8" fill="var(--vg-accent)" />
-          <circle cx="232" cy="72" r="9" fill="var(--vg-surface)" stroke="var(--vg-signal)" strokeWidth="1.6" />
-          <circle cx="232" cy="72" r="3.4" fill="var(--vg-signal)" />
-          <circle cx="196" cy="180" r="6.5" fill="var(--vg-surface)" stroke="var(--vg-ink)" strokeOpacity="0.45" strokeWidth="1.3" />
+          <circle cx="48" cy="158" r="7" fill="#121418" stroke="#94A0B2" strokeOpacity="0.5" strokeWidth="1.3" />
+          <circle cx="48" cy="158" r="2.5" fill="#94A0B2" />
+          <circle cx="92" cy="40" r="6.5" fill="#121418" stroke="#94A0B2" strokeOpacity="0.45" strokeWidth="1.3" />
+          <circle cx="92" cy="180" r="8" fill="#121418" stroke="#E6EAF0" strokeOpacity="0.68" strokeWidth="1.4" />
+          <circle cx="92" cy="180" r="2.8" fill="#E6EAF0" />
+          <circle cx="232" cy="72" r="9" fill="#121418" stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="232" cy="72" r="3.4" fill="#FFFFFF" />
+          <circle cx="196" cy="180" r="6.5" fill="#121418" stroke="#94A0B2" strokeOpacity="0.45" strokeWidth="1.3" />
         </g>
 
-        <circle cx="140" cy="110" r="28" fill="none" stroke="var(--vg-accent)" strokeOpacity="0.32" strokeWidth="1.4" className="vg-node-halo" />
+        <circle cx="140" cy="110" r="28" fill="none" stroke="#E6EAF0" strokeOpacity="0.28" strokeWidth="1.4" className="vg-node-halo" />
         <polygon
           points="140,88 159,99 159,121 140,132 121,121 121,99"
-          fill="var(--vg-ink)"
+          fill="#E6EAF0"
         />
-        <circle cx="140" cy="110" r="6" fill="var(--vg-accent-on-dark)" />
+        <circle cx="140" cy="110" r="6" fill="#090A0C" />
       </svg>
     </div>
   );
@@ -560,23 +509,9 @@ export function NeuralTopologyMotion() {
 
 /**
  * High-DPI Canvas wave contour animation for the Threat Intelligence header.
- * Keeps exact wave math & timing while painting with the active theme palette.
  */
-export function SignalWaveformCanvas({
-  className = '',
-  theme = 'stone',
-}: {
-  className?: string;
-  theme?: VulgoneTheme;
-}) {
+export function SignalWaveformCanvas({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const themeRef = useRef<VulgoneTheme>(theme);
-  const redrawRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    themeRef.current = theme;
-    if (redrawRef.current) redrawRef.current();
-  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -612,7 +547,7 @@ export function SignalWaveformCanvas({
     };
 
     const draw = (timeMs: number) => {
-      const pal = CANVAS_PALETTES[themeRef.current];
+      const pal = OBSIDIAN_PALETTE;
       const t = timeMs * 0.0011;
       ctx.fillStyle = pal.waveBg;
       ctx.fillRect(0, 0, width, height);
@@ -661,10 +596,6 @@ export function SignalWaveformCanvas({
       });
     };
 
-    redrawRef.current = () => {
-      if (reduced) draw(0);
-    };
-
     resize();
     const ro = new ResizeObserver(scheduleResize);
     ro.observe(canvas.parentElement ?? canvas);
@@ -672,7 +603,6 @@ export function SignalWaveformCanvas({
     draw(0);
 
     return () => {
-      redrawRef.current = null;
       cancelAnimationFrame(rafId);
       if (resizeRafId) cancelAnimationFrame(resizeRafId);
       ro.disconnect();

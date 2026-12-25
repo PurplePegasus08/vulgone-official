@@ -95,8 +95,8 @@ export function ServicesSection({
                     onClick={() => onFilterChange(tab.id)}
                     className="rounded-md px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                     style={{
-                      backgroundColor: isActive ? 'var(--vg-band)' : 'transparent',
-                      color: isActive ? 'var(--vg-band-ink)' : 'var(--vg-ink-muted)',
+                      backgroundColor: isActive ? '#E6EAF0' : 'transparent',
+                      color: isActive ? '#090A0C' : 'var(--vg-ink-muted)',
                     }}
                   >
                     {tab.label}
@@ -332,7 +332,7 @@ export function ServicesSection({
                   setSelectedService(null);
                   onInquireService(chosen);
                 }}
-                className="inline-flex min-h-[42px] items-center justify-center rounded-md px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
+                className="btn-primary inline-flex min-h-[42px] items-center justify-center rounded-md px-5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Inquire About This Service
               </button>

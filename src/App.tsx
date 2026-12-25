@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ContactSection } from './components/ContactSection';
 import { DefenseShowcase } from './components/DefenseShowcase';
 import { DisclosureDrawer } from './components/DisclosureDrawer';
@@ -13,24 +13,9 @@ import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { TeamSection } from './components/TeamSection';
 import { ThreatIntelSection } from './components/ThreatIntelSection';
-import type { VulgoneTheme } from './components/ThemeToggle';
 import type { ServiceDomain, ServiceItem } from './data/services';
 
-const THEME_STORAGE_KEY = 'vulgone_theme_v1';
-
-function getInitialTheme(): VulgoneTheme {
-  if (typeof window === 'undefined') return 'stone';
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'stone') return saved;
-  } catch {
-    // Ignore storage access errors
-  }
-  return 'stone';
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<VulgoneTheme>(getInitialTheme);
   const [serviceFilter, setServiceFilter] = useState<'all' | ServiceDomain>('all');
   const [disclosureOpen, setDisclosureOpen] = useState(false);
   const [transferredScope, setTransferredScope] = useState<{
@@ -39,15 +24,6 @@ export default function App() {
   } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [theme]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -58,16 +34,6 @@ export default function App() {
       setToast(null);
     }, 2600);
   }, []);
-
-  const handleThemeChange = useCallback(
-    (nextTheme: VulgoneTheme) => {
-      setTheme(nextTheme);
-      showToast(
-        nextTheme === 'stone' ? 'Switched to warm stone theme' : 'Switched to light theme'
-      );
-    },
-    [showToast]
-  );
 
   const scrollToSection = useCallback((sectionId: string) => {
     if (sectionId === 'top') {
@@ -113,7 +79,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen transition-colors duration-200"
+      className="min-h-screen"
       style={{
         backgroundColor: 'var(--vg-canvas)',
         color: 'var(--vg-ink)',
@@ -126,8 +92,6 @@ export default function App() {
 
       <main>
         <Hero
-          theme={theme}
-          onThemeChange={handleThemeChange}
           onStartScope={() => scrollToSection('architecture')}
           onExploreIntel={() => scrollToSection('intel')}
           onSelectServiceDomain={handleSelectServiceDomain}
@@ -141,7 +105,7 @@ export default function App() {
 
         <DefenseShowcase onDiscussTrack={handleDiscussTrack} />
 
-        <ThreatIntelSection theme={theme} onNotify={showToast} />
+        <ThreatIntelSection onNotify={showToast} />
 
         <TeamSection onNotify={showToast} />
 
@@ -153,8 +117,6 @@ export default function App() {
       </main>
 
       <Footer
-        theme={theme}
-        onThemeChange={handleThemeChange}
         onNavigate={scrollToSection}
         onOpenDisclosure={() => setDisclosureOpen(true)}
       />
@@ -171,9 +133,9 @@ export default function App() {
           aria-live="polite"
           className="animate-fade fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md px-4 py-2.5 text-xs font-medium shadow-lg"
           style={{
-            backgroundColor: 'var(--vg-band)',
-            border: '1px solid var(--vg-band-border)',
-            color: 'var(--vg-band-ink)',
+            backgroundColor: '#1A1E25',
+            border: '1px solid rgba(226, 232, 240, 0.18)',
+            color: '#F5F7FA',
           }}
         >
           {toast}

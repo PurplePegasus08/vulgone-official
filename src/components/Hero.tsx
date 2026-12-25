@@ -1,10 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { CryptoLatticeCanvas } from './SecurityMotion';
-import { ThemeToggle, type VulgoneTheme } from './ThemeToggle';
 
 interface HeroProps {
-  theme: VulgoneTheme;
-  onThemeChange: (theme: VulgoneTheme) => void;
   onStartScope: () => void;
   onExploreIntel: () => void;
   onSelectServiceDomain: (domain: 'cybersecurity' | 'ai') => void;
@@ -38,8 +35,6 @@ const PRACTICE_PILLARS = [
 ];
 
 export function Hero({
-  theme,
-  onThemeChange,
   onStartScope,
   onExploreIntel,
   onSelectServiceDomain,
@@ -47,33 +42,25 @@ export function Hero({
   return (
     <section
       id="top"
-      className="arch-grid relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24"
+      className="arch-grid relative pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24"
       style={{ backgroundColor: 'var(--vg-canvas)' }}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Subtle top row: descriptor left, Stone/Light toggle right (keeps <header> clean) */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-4" style={{ borderColor: 'var(--vg-hairline)' }}>
-          <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-ink-muted)' }}>
-            Cybersecurity Research &amp; AI Engineering · New Delhi
-          </p>
-          <ThemeToggle theme={theme} onChange={onThemeChange} />
-        </div>
-
-        {/* Main asymmetric 2-column split */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="animate-settle flex flex-col justify-center lg:col-span-6 lg:pr-4">
+            <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--vg-ink-muted)' }}>
+              Cybersecurity Research &amp; AI Engineering · New Delhi
+            </p>
+
             <h1
-              className="font-editorial font-medium tracking-[-0.025em] leading-[1.07]"
+              className="mt-5 font-display font-semibold tracking-[-0.03em] leading-[1.06]"
               style={{
                 color: 'var(--vg-ink)',
-                fontSize: 'clamp(2.35rem, 4.15vw, 3.75rem)',
+                fontSize: 'clamp(2.25rem, 4vw, 3.65rem)',
                 textWrap: 'balance',
               }}
             >
-              Find critical flaws before attackers—across code, cloud, and{' '}
-              <em className="italic font-normal" style={{ color: 'var(--vg-accent)' }}>
-                AI.
-              </em>
+              Find critical flaws before attackers—across code, cloud, and AI.
             </h1>
 
             <p
@@ -90,8 +77,7 @@ export function Hero({
               <button
                 type="button"
                 onClick={onStartScope}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
-                style={{ boxShadow: '0 8px 20px -12px rgba(20,16,12,0.4)' }}
+                className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Explore Defense Architecture
                 <ArrowRight className="h-4 w-4" />
@@ -100,9 +86,9 @@ export function Hero({
               <button
                 type="button"
                 onClick={onExploreIntel}
-                className="inline-flex min-h-[44px] items-center justify-center px-1 py-2 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer hover:text-[var(--vg-accent)]"
+                className="inline-flex min-h-[44px] items-center justify-center px-1 py-2 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer hover:text-white"
                 style={{
-                  color: 'var(--vg-ink)',
+                  color: 'var(--vg-ink-muted)',
                   borderBottom: '1px solid var(--vg-hairline-strong)',
                 }}
               >
@@ -115,12 +101,12 @@ export function Hero({
             <div
               className="relative h-full min-h-[280px] sm:min-h-[340px] lg:min-h-[430px] overflow-hidden rounded-lg"
               style={{
-                backgroundColor: 'var(--vg-surface-muted)',
+                backgroundColor: 'var(--vg-surface)',
                 border: '1px solid var(--vg-hairline-strong)',
                 boxShadow: 'inset 0 1px 0 var(--vg-metallic-sheen), var(--vg-shadow-card)',
               }}
             >
-              <CryptoLatticeCanvas theme={theme} />
+              <CryptoLatticeCanvas />
             </div>
           </div>
         </div>
@@ -138,17 +124,17 @@ export function Hero({
               key={pillar.index}
               type="button"
               onClick={() => onSelectServiceDomain(pillar.domain)}
-              className={`group flex flex-col items-start py-6 px-4 sm:px-5 text-left transition-colors duration-150 cursor-pointer hover:bg-[var(--vg-surface)] ${
+              className={`group flex flex-col items-start py-6 px-4 sm:px-5 text-left transition-colors duration-150 cursor-pointer hover:bg-[var(--vg-surface-muted)] ${
                 idx > 0 ? 'border-t sm:border-t-0 lg:border-l border-[var(--vg-hairline)]' : ''
               } ${idx === 1 ? 'sm:border-l border-[var(--vg-hairline)]' : ''} ${
                 idx === 2 ? 'sm:border-t lg:border-t-0 border-[var(--vg-hairline)]' : ''
               } ${idx === 3 ? 'sm:border-t sm:border-l lg:border-t-0 border-[var(--vg-hairline)]' : ''}`}
             >
-              <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--vg-accent)' }}>
+              <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--vg-ink-soft)' }}>
                 {pillar.index}.
               </span>
               <span
-                className="mt-2 font-display text-[15px] font-semibold transition-colors group-hover:text-[var(--vg-accent)]"
+                className="mt-2 font-display text-[15px] font-semibold transition-colors group-hover:text-white"
                 style={{ color: 'var(--vg-ink)' }}
               >
                 {pillar.title}

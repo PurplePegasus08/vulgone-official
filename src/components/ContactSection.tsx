@@ -427,7 +427,7 @@ export function ContactSection({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer bg-[var(--vg-band)] text-[var(--vg-band-ink)] hover:bg-[var(--vg-accent)] hover:text-[#FAF7F2]"
+                        className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer"
                       >
                         {submitting ? (
                           <>
