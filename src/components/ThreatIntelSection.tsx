@@ -209,26 +209,7 @@ export function ThreatIntelSection({
           </div>
         </div>
 
-        {false ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-52 rounded-lg p-6 animate-pulse"
-                style={{
-                  backgroundColor: 'var(--vg-surface)',
-                  border: '1px solid var(--vg-hairline)',
-                }}
-              >
-                <div className="h-3 w-1/3 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
-                <div className="mt-4 h-5 w-4/5 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
-                <div className="mt-2 h-5 w-2/3 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
-                <div className="mt-4 h-3 w-full rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
-                <div className="mt-2 h-3 w-5/6 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
-              </div>
-            ))}
-          </div>
-        ) : filteredItems.length === 0 ? (
+        {filteredItems.length === 0 ? (
           <div
             className="mt-8 rounded-lg p-12 text-center surface-card"
           >
@@ -525,7 +506,7 @@ export function ThreatIntelSection({
                       rel="noopener noreferrer"
                       className="btn-primary mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-[3px] px-4 py-2 text-xs font-semibold"
                     >
-                      Read Full Advisory at {activeArticle.source}
+                      Read the original source at {activeArticle.source}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}
