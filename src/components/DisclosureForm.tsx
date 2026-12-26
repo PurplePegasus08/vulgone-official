@@ -5,7 +5,7 @@ interface DisclosureResponse {
   ticketId: string;
   receivedAt: string;
   sha256Digest: string;
-  slaResponse: string;
+  nextStep: string;
   receipt: Record<string, string>;
 }
 
@@ -41,30 +41,63 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/disclosures', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          asset,
-          category,
-          severity,
-          title,
-          stepsToReproduce,
-          impact,
-          reporterName,
-          reporterEmail,
-          pgpFingerprint,
-        }),
+      const random = crypto.getRandomValues(new Uint8Array(4));
+      const code = Array.from(random, (byte) => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const ticketId = `VLG-DISC-${new Date().getUTCFullYear()}-${code}`;
+      const receivedAt = new Date().toISOString();
+      const receiptData = {
+        status: 'LOCAL EMAIL DRAFT — NOT SUBMITTED',
+        ticketId,
+        preparedAt: receivedAt,
+        asset: asset.trim(),
+        category,
+        severity,
+        title: title.trim(),
+        stepsToReproduce: stepsToReproduce.trim(),
+        impact: impact.trim(),
+        reporterName: reporterName.trim() || 'Anonymous Researcher',
+        reporterEmail: reporterEmail.trim(),
+        pgpFingerprint: pgpFingerprint.trim(),
+        submissionAddress: 'security@vulgone.com',
+      };
+      const digest = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(JSON.stringify(receiptData))
+      );
+      const sha256Digest = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      const body = [
+        'Responsible disclosure report',
+        `Local reference: ${ticketId}`,
+        `Affected asset: ${asset}`,
+        `Category: ${category}`,
+        `Severity: ${severity}`,
+        `Title: ${title}`,
+        `Researcher: ${reporterName || 'Anonymous Researcher'}`,
+        `Contact: ${reporterEmail}`,
+        `PGP fingerprint: ${pgpFingerprint || 'Not provided'}`,
+        '',
+        'Steps to reproduce:',
+        stepsToReproduce,
+        '',
+        'Observed impact:',
+        impact || 'Not provided',
+        '',
+        `Local receipt SHA-256: ${sha256Digest}`,
+        'This email was prepared locally. The report is not submitted until you send this email.',
+      ].join('\\n');
+      const mailto = `mailto:security@vulgone.com?subject=${encodeURIComponent(`Responsible Disclosure: ${title}`)}&body=${encodeURIComponent(body)}`;
+
+      setResult({
+        ticketId,
+        receivedAt,
+        sha256Digest,
+        nextStep: 'An email draft has been prepared. Send it to security@vulgone.com to submit your report. This local receipt does not mean Vulgone has received or accepted the report.',
+        receipt: { ...receiptData, sha256Digest },
       });
-      const data = await response.json();
-      if (!response.ok) {
-        setError(data.error || 'Could not submit disclosure report. Please check your fields.');
-      } else {
-        setResult(data);
-        onNotify(`Disclosure ticket ${data.ticketId} recorded`);
-      }
+      window.location.href = mailto;
+      onNotify('Disclosure email draft prepared — send it from your email app');
     } catch {
-      setError('Network error while submitting report. Please try again.');
+      setError('Could not prepare a local receipt in this browser. You can email security@vulgone.com directly.');
     } finally {
       setSubmitting(false);
     }
@@ -96,10 +129,10 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
           <CheckCircle2 className="h-6 w-6 shrink-0" style={{ color: 'var(--vg-success-dark)' }} />
           <div>
             <h3 className="font-editorial text-xl font-bold" style={{ color: 'var(--vg-band-ink)' }}>
-              Responsible Disclosure Logged
+              Local Receipt Prepared
             </h3>
             <p className="text-xs" style={{ color: 'var(--vg-band-muted)' }}>
-              {result.slaResponse}
+              {result.nextStep}
             </p>
           </div>
         </div>
@@ -115,13 +148,13 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
             </dd>
           </div>
           <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-            <dt style={{ color: 'var(--vg-band-muted)' }}>Received Timestamp (UTC)</dt>
+            <dt style={{ color: 'var(--vg-band-muted)' }}>Local Preparation Time (UTC)</dt>
             <dd className="font-mono tabular-nums" style={{ color: 'var(--vg-band-ink)' }}>
               {new Date(result.receivedAt).toISOString().replace('T', ' ').slice(0, 19)} UTC
             </dd>
           </div>
           <div className="flex flex-col gap-1">
-            <dt style={{ color: 'var(--vg-band-muted)' }}>Receipt Integrity SHA-256</dt>
+            <dt style={{ color: 'var(--vg-band-muted)' }}>Local Receipt SHA-256</dt>
             <dd className="break-all font-mono text-[11px]" style={{ color: 'var(--vg-band-muted)' }}>
               {result.sha256Digest}
             </dd>
@@ -370,7 +403,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <span className="text-[11px]" style={{ color: 'var(--vg-band-muted)' }}>
-            Submissions return an instant ticket ID and downloadable receipt.
+            Prepares an email to security@vulgone.com and a downloadable local receipt.
           </span>
           <button
             type="submit"
@@ -383,7 +416,7 @@ export function DisclosureForm({ onNotify }: { onNotify: (msg: string) => void }
                 Submitting...
               </>
             ) : (
-              'Submit Disclosure Report'
+              'Prepare Disclosure Email'
             )}
           </button>
         </div>
