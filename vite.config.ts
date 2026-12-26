@@ -6,14 +6,12 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages serves this project under /vulgone-official/.
-    // Local development and other hosts continue to use the root path.
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/vulgone-official/' : '/',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies bundled source assets into dist/ for data-driven image URLs
-      // that are prefixed with Vite's BASE_URL. Do not remove.
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',

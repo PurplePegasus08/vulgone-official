@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, CheckCircle2, Copy, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_INFO } from '../data/team';
 import { Reveal } from './Reveal';
 
@@ -26,6 +26,7 @@ export function ContactSection({
   const [serviceTrack, setServiceTrack] = useState('Cybersecurity');
   const [scopeSummary, setScopeSummary] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<InquiryReceipt | null>(null);
   const [copiedGeneral, setCopiedGeneral] = useState(false);
@@ -54,32 +55,37 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSubmitting(true);
 
-    const referenceId = `VLG-INQ-${new Date().getUTCFullYear()}-${Date.now().toString(36).toUpperCase()}`;
-    const body = [
-      `Reference: ${referenceId}`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company: ${company || 'Not provided'}`,
-      `Service: ${serviceTrack}`,
-      `Scope: ${scopeSummary || 'Not provided'}`,
-      '',
-      'Project overview:',
-      message,
-    ].join('\n');
-
-    const mailto = `mailto:${CONTACT_INFO.generalEmail}?subject=${encodeURIComponent('Vulgone Service Inquiry')}&body=${encodeURIComponent(body)}`;
-    setReceipt({
-      referenceId,
-      receivedAt: new Date().toISOString(),
-      nextStep: 'An email draft has been prepared in your email application. Send that email to complete your inquiry. Vulgone has not received it yet.',
-    });
-    window.location.href = mailto;
-    onClearTransferredScope();
-    onNotify('Inquiry email draft prepared — send it from your email app');
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          serviceTrack,
+          scopeSummary,
+          message,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error || 'Could not submit inquiry. Please review the form.');
+      } else {
+        setReceipt(data);
+        onClearTransferredScope();
+        onNotify(`Inquiry ${data.referenceId} received`);
+      }
+    } catch {
+      setError('Network error while sending your message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -196,7 +202,7 @@ export function ContactSection({
                           className="font-editorial text-xl font-medium"
                           style={{ color: 'var(--vg-ink)' }}
                         >
-                          Email Draft Prepared
+                          Inquiry Received
                         </h3>
                         <p className="text-xs" style={{ color: 'var(--vg-ink-muted)' }}>
                           Reference:{' '}
@@ -412,7 +418,7 @@ export function ContactSection({
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                       <span className="text-xs" style={{ color: 'var(--vg-ink-muted)' }}>
-                        Opens an email draft addressed to{' '}
+                        Replies directly from{' '}
                         <span className="font-medium" style={{ color: 'var(--vg-ink)' }}>
                           security@vulgone.com
                         </span>
@@ -420,9 +426,17 @@ export function ContactSection({
                       </span>
                       <button
                         type="submit"
+                        disabled={submitting}
                         className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[3px] px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer"
                       >
-                        Prepare Email
+                        {submitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Sending...
+                          </>
+                        ) : (
+                          'Send Inquiry'
+                        )}
                       </button>
                     </div>
                   </form>

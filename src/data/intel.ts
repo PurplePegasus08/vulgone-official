@@ -26,7 +26,7 @@ export interface IntelItem {
   sections?: IntelSection[];
 }
 
-export const INTEL_BANNER_IMAGE = import.meta.env.BASE_URL + 'src/assets/images/intel_signal_contour_1798203169366.jpg';
+export const INTEL_BANNER_IMAGE = '/src/assets/images/intel_signal_contour_1798203169366.jpg';
 
 export const CURATED_ARTICLES: IntelItem[] = [
   {

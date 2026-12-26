@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowUpRight,
   Bookmark,
   ExternalLink,
+  RefreshCw,
   Search,
   X,
 } from 'lucide-react';
@@ -13,6 +15,14 @@ import {
 } from '../data/intel';
 import { Reveal } from './Reveal';
 import { SignalWaveformCanvas } from './SecurityMotion';
+
+interface SourceMeta {
+  id: string;
+  name: string;
+  ok: boolean;
+  count: number;
+  error?: string;
+}
 
 type FilterOption = 'All' | IntelCategory | 'Saved';
 
@@ -42,6 +52,13 @@ export function ThreatIntelSection({
 }: {
   onNotify: (msg: string) => void;
 }) {
+  const [liveItems, setLiveItems] = useState<IntelItem[]>([]);
+  const [sources, setSources] = useState<SourceMeta[]>([]);
+  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [feedError, setFeedError] = useState<string | null>(null);
+
   const [filter, setFilter] = useState<FilterOption>('All');
   const [query, setQuery] = useState('');
   const [bookmarks, setBookmarks] = useState<string[]>([]);
@@ -70,6 +87,41 @@ export function ThreatIntelSection({
     };
   }, [activeArticle]);
 
+  const fetchLiveFeed = useCallback(async (force = false) => {
+    if (force) setRefreshing(true);
+    else setLoading(true);
+    setFeedError(null);
+
+    try {
+      const res = await fetch(`/api/threat-feed${force ? '?refresh=1' : ''}`);
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedError(data.error || 'Could not reach live advisory sources.');
+      } else {
+        setLiveItems(Array.isArray(data.items) ? data.items : []);
+        setSources(Array.isArray(data.sources) ? data.sources : []);
+        setFetchedAt(data.fetchedAt || null);
+        if (force) {
+          const okCount = (data.sources || []).filter((s: SourceMeta) => s.ok).length;
+          if (okCount === 0) {
+            setFeedError('All upstream RSS feeds timed out. Showing curated technical research.');
+          } else {
+            onNotify(`Updated live feed from ${okCount} sources`);
+          }
+        }
+      }
+    } catch {
+      setFeedError('Unable to fetch live feeds right now. Showing curated Vulgone research.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [onNotify]);
+
+  useEffect(() => {
+    fetchLiveFeed(false);
+  }, [fetchLiveFeed]);
+
   const toggleBookmark = (id: string) => {
     setBookmarks((prev) => {
       const exists = prev.includes(id);
@@ -85,10 +137,11 @@ export function ThreatIntelSection({
   };
 
   const combinedItems = useMemo(() => {
-    return [...CURATED_ARTICLES].sort((a, b) => {
+    const merged: IntelItem[] = [...CURATED_ARTICLES, ...liveItems];
+    return merged.sort((a, b) => {
       return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
     });
-  }, []);
+  }, [liveItems]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -104,6 +157,8 @@ export function ThreatIntelSection({
       );
     });
   }, [combinedItems, filter, query, bookmarks]);
+
+  const okSourceCount = sources.filter((s) => s.ok).length;
 
   return (
     <section
@@ -125,16 +180,47 @@ export function ThreatIntelSection({
                 className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
               >
-                Cybersecurity research, data breaches, and how AI works under the hood.
+                Latest cybersecurity trends, data breaches, and how AI works under the hood.
               </h2>
               <p
                 className="mt-3 max-w-2xl text-[15px] leading-relaxed"
                 style={{ color: 'var(--vg-ink-muted)' }}
               >
-                Explore Vulgone's built-in research explainers on prompt injection, supply-chain breaches, API flaws, and adversarial machine learning. This curated library is bundled with the website.
+                Aggregating live advisories from public security feeds alongside Vulgone research
+                explainers on prompt injection, supply-chain breaches, API flaws, and adversarial
+                machine learning.
               </p>
 
-              <div className="mt-5 text-xs" style={{ color: 'var(--vg-ink-muted)' }}>Curated research library · bundled with this website</div>
+              <div
+                className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+                style={{ color: 'var(--vg-ink-muted)' }}
+              >
+                <span>
+                  {loading
+                    ? 'Contacting upstream feeds...'
+                    : okSourceCount > 0
+                      ? `${okSourceCount} of ${sources.length} live feeds active`
+                      : 'Curated library active'}
+                </span>
+                {fetchedAt && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
+                      Updated {new Date(fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => fetchLiveFeed(true)}
+                  disabled={refreshing}
+                  className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-[var(--vg-accent)] disabled:opacity-50 cursor-pointer"
+                  style={{ color: 'var(--vg-ink)' }}
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+                  Refresh live feed
+                </button>
+              </div>
             </div>
 
             <div className="lg:col-span-5">
@@ -209,7 +295,40 @@ export function ThreatIntelSection({
           </div>
         </div>
 
-        {filteredItems.length === 0 ? (
+        {feedError && (
+          <div
+            className="mt-5 flex items-start gap-2.5 rounded-md px-4 py-3 text-xs"
+            style={{
+              backgroundColor: 'var(--vg-warn-bg)',
+              border: '1px solid var(--vg-warn-border)',
+              color: 'var(--vg-warn-text)',
+            }}
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{feedError}</span>
+          </div>
+        )}
+
+        {loading && liveItems.length === 0 ? (
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="h-52 rounded-lg p-6 animate-pulse"
+                style={{
+                  backgroundColor: 'var(--vg-surface)',
+                  border: '1px solid var(--vg-hairline)',
+                }}
+              >
+                <div className="h-3 w-1/3 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
+                <div className="mt-4 h-5 w-4/5 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
+                <div className="mt-2 h-5 w-2/3 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
+                <div className="mt-4 h-3 w-full rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
+                <div className="mt-2 h-3 w-5/6 rounded" style={{ backgroundColor: 'var(--vg-surface-muted)' }} />
+              </div>
+            ))}
+          </div>
+        ) : filteredItems.length === 0 ? (
           <div
             className="mt-8 rounded-lg p-12 text-center surface-card"
           >
@@ -492,7 +611,7 @@ export function ThreatIntelSection({
                   }}
                 >
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--vg-ink-muted)' }}>
-                    This curated research note is part of Vulgone's built-in library.{' '}
+                    This live advisory was retrieved directly from{' '}
                     <span className="font-semibold" style={{ color: 'var(--vg-ink)' }}>
                       {activeArticle.source}
                     </span>
@@ -506,7 +625,7 @@ export function ThreatIntelSection({
                       rel="noopener noreferrer"
                       className="btn-primary mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-[3px] px-4 py-2 text-xs font-semibold"
                     >
-                      Read the original source at {activeArticle.source}
+                      Read Full Advisory at {activeArticle.source}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}

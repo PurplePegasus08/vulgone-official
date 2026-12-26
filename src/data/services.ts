@@ -19,8 +19,8 @@ export interface ServiceItem {
   imageAlt?: string;
 }
 
-export const CYBER_VISUAL = import.meta.env.BASE_URL + 'src/assets/images/service_cyber_layers_1798203167667.jpg';
-export const AI_VISUAL = import.meta.env.BASE_URL + 'src/assets/images/service_ai_topology_1798203169364.jpg';
+export const CYBER_VISUAL = '/src/assets/images/service_cyber_layers_1798203167667.jpg';
+export const AI_VISUAL = '/src/assets/images/service_ai_topology_1798203169364.jpg';
 
 export const SERVICES: ServiceItem[] = [
   {
