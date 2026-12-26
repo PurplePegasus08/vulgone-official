@@ -180,7 +180,7 @@ export function ThreatIntelSection({
                 className="mt-3 font-editorial text-3xl font-bold tracking-[-0.03em] sm:text-[2.6rem] leading-[1.1]"
                 style={{ color: 'var(--vg-ink)', textWrap: 'balance' }}
               >
-                Latest cybersecurity trends, data breaches, and how AI works under the hood.
+                Cybersecurity research, data breaches, and how AI works under the hood.
               </h2>
               <p
                 className="mt-3 max-w-2xl text-[15px] leading-relaxed"
@@ -611,7 +611,7 @@ export function ThreatIntelSection({
                   }}
                 >
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--vg-ink-muted)' }}>
-                    This live advisory was retrieved directly from{' '}
+                    This curated research note is part of Vulgone's built-in library.{' '}
                     <span className="font-semibold" style={{ color: 'var(--vg-ink)' }}>
                       {activeArticle.source}
                     </span>
