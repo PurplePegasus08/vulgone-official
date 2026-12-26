@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowUpRight,
   Bookmark,
   ExternalLink,
-  RefreshCw,
   Search,
   X,
 } from 'lucide-react';
@@ -15,14 +13,6 @@ import {
 } from '../data/intel';
 import { Reveal } from './Reveal';
 import { SignalWaveformCanvas } from './SecurityMotion';
-
-interface SourceMeta {
-  id: string;
-  name: string;
-  ok: boolean;
-  count: number;
-  error?: string;
-}
 
 type FilterOption = 'All' | IntelCategory | 'Saved';
 
@@ -52,13 +42,6 @@ export function ThreatIntelSection({
 }: {
   onNotify: (msg: string) => void;
 }) {
-  const [liveItems, setLiveItems] = useState<IntelItem[]>([]);
-  const [sources, setSources] = useState<SourceMeta[]>([]);
-  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [feedError, setFeedError] = useState<string | null>(null);
-
   const [filter, setFilter] = useState<FilterOption>('All');
   const [query, setQuery] = useState('');
   const [bookmarks, setBookmarks] = useState<string[]>([]);
@@ -87,41 +70,6 @@ export function ThreatIntelSection({
     };
   }, [activeArticle]);
 
-  const fetchLiveFeed = useCallback(async (force = false) => {
-    if (force) setRefreshing(true);
-    else setLoading(true);
-    setFeedError(null);
-
-    try {
-      const res = await fetch(`/api/threat-feed${force ? '?refresh=1' : ''}`);
-      const data = await res.json();
-      if (!res.ok) {
-        setFeedError(data.error || 'Could not reach live advisory sources.');
-      } else {
-        setLiveItems(Array.isArray(data.items) ? data.items : []);
-        setSources(Array.isArray(data.sources) ? data.sources : []);
-        setFetchedAt(data.fetchedAt || null);
-        if (force) {
-          const okCount = (data.sources || []).filter((s: SourceMeta) => s.ok).length;
-          if (okCount === 0) {
-            setFeedError('All upstream RSS feeds timed out. Showing curated technical research.');
-          } else {
-            onNotify(`Updated live feed from ${okCount} sources`);
-          }
-        }
-      }
-    } catch {
-      setFeedError('Unable to fetch live feeds right now. Showing curated Vulgone research.');
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [onNotify]);
-
-  useEffect(() => {
-    fetchLiveFeed(false);
-  }, [fetchLiveFeed]);
-
   const toggleBookmark = (id: string) => {
     setBookmarks((prev) => {
       const exists = prev.includes(id);
@@ -137,11 +85,10 @@ export function ThreatIntelSection({
   };
 
   const combinedItems = useMemo(() => {
-    const merged: IntelItem[] = [...CURATED_ARTICLES, ...liveItems];
-    return merged.sort((a, b) => {
+    return [...CURATED_ARTICLES].sort((a, b) => {
       return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
     });
-  }, [liveItems]);
+  }, []);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -157,8 +104,6 @@ export function ThreatIntelSection({
       );
     });
   }, [combinedItems, filter, query, bookmarks]);
-
-  const okSourceCount = sources.filter((s) => s.ok).length;
 
   return (
     <section
@@ -186,41 +131,10 @@ export function ThreatIntelSection({
                 className="mt-3 max-w-2xl text-[15px] leading-relaxed"
                 style={{ color: 'var(--vg-ink-muted)' }}
               >
-                Aggregating live advisories from public security feeds alongside Vulgone research
-                explainers on prompt injection, supply-chain breaches, API flaws, and adversarial
-                machine learning.
+                Explore Vulgone's built-in research explainers on prompt injection, supply-chain breaches, API flaws, and adversarial machine learning. This curated library is bundled with the website.
               </p>
 
-              <div
-                className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
-                style={{ color: 'var(--vg-ink-muted)' }}
-              >
-                <span>
-                  {loading
-                    ? 'Contacting upstream feeds...'
-                    : okSourceCount > 0
-                      ? `${okSourceCount} of ${sources.length} live feeds active`
-                      : 'Curated library active'}
-                </span>
-                {fetchedAt && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">
-                      Updated {new Date(fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </span>
-                  </>
-                )}
-                <button
-                  type="button"
-                  onClick={() => fetchLiveFeed(true)}
-                  disabled={refreshing}
-                  className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-[var(--vg-accent)] disabled:opacity-50 cursor-pointer"
-                  style={{ color: 'var(--vg-ink)' }}
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-                  Refresh live feed
-                </button>
-              </div>
+              <div className="mt-5 text-xs" style={{ color: 'var(--vg-ink-muted)' }}>Curated research library · bundled with this website</div>
             </div>
 
             <div className="lg:col-span-5">
@@ -295,21 +209,7 @@ export function ThreatIntelSection({
           </div>
         </div>
 
-        {feedError && (
-          <div
-            className="mt-5 flex items-start gap-2.5 rounded-md px-4 py-3 text-xs"
-            style={{
-              backgroundColor: 'var(--vg-warn-bg)',
-              border: '1px solid var(--vg-warn-border)',
-              color: 'var(--vg-warn-text)',
-            }}
-          >
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{feedError}</span>
-          </div>
-        )}
-
-        {loading && liveItems.length === 0 ? (
+        {false ? (
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
