@@ -2,7 +2,7 @@ name: Deploy Vulgone to GitHub Pages
 
 on:
   push:
-    branches: [main, frontend-only-conversion]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Type-check TypeScript
+        run: npm run lint
 
       - name: Build static website
         run: npm run build
